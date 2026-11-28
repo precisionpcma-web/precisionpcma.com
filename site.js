@@ -480,8 +480,11 @@ function statsHTML(rows, empty) {
     t.parentNode.classList.toggle('sel', t.checked);
     syncLimit(t.name);
     err.style.display = 'none';
+  });  stage.addEventListener('click', function (e) { var b = e.target.closest('.qedit'); if (b) go(+b.dataset.go); });
+  document.addEventListener('click', function (e) {
+    var u = e.target.closest('[data-use]'); if (!u) return;
+    grab(); A.uses = u.getAttribute('data-use').split('|'); step = 0; show(0);
   });
-  stage.addEventListener('click', function (e) { var b = e.target.closest('.qedit'); if (b) go(+b.dataset.go); });
   back.addEventListener('click', function () { if (step) go(step - 1); });
   form.querySelectorAll('.qpads li').forEach(function (p, i) { p.addEventListener('click', function () { if (i < step) go(i); }); });
   form.addEventListener('submit', async function (e) {
