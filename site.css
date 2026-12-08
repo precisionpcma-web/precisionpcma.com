@@ -905,7 +905,9 @@ body{background:radial-gradient(900px 700px at -10% 40%,rgba(90,110,150,.08),tra
 .v76-lead{font-family:var(--head);font-weight:700;font-size:clamp(1.25rem,2.4vw,1.6rem)!important;color:var(--text);margin-bottom:10px;line-height:1.25}
 .page-hero .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .page-hero .hero-actions .btn{margin-top:0}
-.usecards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.usecards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.usecard{grid-column:span 2}
+.usecard:nth-child(n+4){grid-column:span 3}
 .usecard{display:flex;flex-direction:column;gap:8px;padding:22px;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);color:var(--text);text-decoration:none;transition:border-color .18s var(--ease),transform .18s var(--ease)}
 .alt .usecard{background:var(--bg)}
 .usecard:hover,.usecard:focus-visible{border-color:var(--orange);transform:translateY(-2px)}
@@ -932,3 +934,10 @@ body{background:radial-gradient(900px 700px at -10% 40%,rgba(90,110,150,.08),tra
 .v76-next{margin:10px 0 0;padding-left:1.3em;display:grid;gap:6px}
 .v76-next li{color:var(--text-2);font-size:15px}
 .v76-how{margin-top:12px;font-size:15px;padding-left:12px;border-left:2px solid var(--orange)}
+
+/* v7.7.0: music and audio use */
+.qcards.uses .qcard:last-child:nth-child(3n+1){grid-column:1/-1;min-height:0}
+.qmusic{margin-top:26px;padding-top:4px;border-top:1px solid var(--line-strong)}
+.qmusic .fine{margin-top:14px}
+@media (max-width:1000px){.usecards{grid-template-columns:repeat(2,minmax(0,1fr))}.usecards .usecard{grid-column:auto}.usecards .usecard:last-child:nth-child(odd){grid-column:1/-1}}
+@media (max-width:560px){.usecards{grid-template-columns:1fr}.usecards .usecard:last-child:nth-child(odd){grid-column:auto}}

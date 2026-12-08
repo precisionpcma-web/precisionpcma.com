@@ -357,7 +357,7 @@ function statsHTML(rows, empty) {
   }).join('');
 }
 
-/* ---------- custom build quiz (v6.4.0: simple, email us what we need) ---------- */
+/* ---------- custom build quiz (v6.4.0: simple, email us what we need; v7.7.0: music and audio) ---------- */
 (function () {
   var form = document.getElementById('quiz');
   if (!form) return;
@@ -365,15 +365,19 @@ function statsHTML(rows, empty) {
   var back = document.getElementById('q-back'), next = document.getElementById('q-next'), stepLbl = document.getElementById('q-step');
   var pads = form.querySelectorAll('.qpads li');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var A = { uses: [], prio: [], size: [], color: [], light: [], look: [], budget: [], win: [], reach: [], apps: '', have: '', notes: '', name: '', phone: '', email: '', bizname: '' };
-  var USES = [['Gaming','game','High frame rates at your resolution'],['Streaming','stream','Gaming plus a live stream or recording'],['Photo or video editing','video','Premiere, Resolve, Lightroom, Photoshop'],['3D, CAD or engineering','cube','Blender, SolidWorks, AutoCAD, Fusion'],['AI on your own PC','ai','Local LLMs and image generation on your graphics card'],['Office or school','school','Browsing, Office, school work, email']];
+  var A = { uses: [], rec: [], proj: [], iface: '', prio: [], size: [], color: [], light: [], look: [], budget: [], win: [], reach: [], apps: '', have: '', notes: '', name: '', phone: '', email: '', bizname: '' };
+  var USES = [['Gaming','game','High frame rates at your resolution'],['Streaming','stream','Gaming plus a live stream, recording or podcast'],['Photo or video editing','video','Premiere, Resolve, Lightroom, Photoshop'],['Music and audio','music','Cubase, FL Studio, Ableton, Pro Tools'],['3D, CAD or engineering','cube','Blender, SolidWorks, AutoCAD, Fusion'],['AI on your own PC','ai','Local LLMs and image generation on your graphics card'],['Office or school','school','Browsing, Office, school work, email']];
   var PRIO = ['Best temps and airflow','Looks come first','No preference'];
   var SIZE = ['Full size','Compact','No preference'];
   var COLOR = [['Black','#111'],['White','#f2f2f2'],['Gray','#8a8d93'],['Pink','#f4a7c3'],['Blue','#3d7bf0'],['Green','#3fae6a'],['Red','#d93a3a'],['Purple','#8b5cf6'],['Other',''],['No preference','']];
   var LIGHT = ['No lights','One color','Full RGB','No preference'];
   var LOOK = ['Front USB-C','Wi-Fi and Bluetooth','Lots of storage','Room to upgrade later'];
   var WIN = ['I have one','I need one','Not sure'];
-  var SINGLE = { prio: 1, size: 1, win: 1 };
+  var SINGLE = { prio: 1, size: 1, win: 1, rec: 1 };
+  var REC = ['Record vocals or instruments','Mostly software instruments','Both'];
+  var PROJ = ['Small and simple','Lots of tracks and plugins','Big sample libraries (orchestral, pianos, drums)','Not sure'];
+  function music() { return isSel('uses', 'Music and audio'); }
+  function musicText() { return [A.rec[0], A.proj.length ? 'Projects: ' + list(A.proj).toLowerCase() : '', A.iface ? 'Audio interface: ' + A.iface : ''].filter(Boolean).join('. '); }
   var BUD = ['Under $800','$800 to $1,200','$1,200 to $1,800','$1,800 to $2,500','$2,500 or more','Not sure'];
   var REACH = [['Text','chat'],['Phone call','phone'],['Email','mail']];
   var step = 0, N = 5;
@@ -394,11 +398,16 @@ function statsHTML(rows, empty) {
 
   var screens = [
     function () {
-      return '<h2 class="qh" id="qh-uses">What\'s this PC for?</h2>' + pickNote() + '<div class="qcards" role="group" aria-labelledby="qh-uses">' + USES.map(function (u) { return card('uses', u[0], u[0], u[2], u[1]); }).join('') + '</div>';
+      return '<h2 class="qh" id="qh-uses">What\'s this PC for?</h2>' + pickNote() + '<div class="qcards uses" role="group" aria-labelledby="qh-uses">' + USES.map(function (u) { return card('uses', u[0], u[0], u[2], u[1]); }).join('') + '</div>';
     },
     function () {
       return '<h2 class="qh">What programs and games will it run?</h2><p class="qp">Type what you use most, separated by commas. Work software counts too: Adobe apps, finance programs, Teams, anything.</p>' +
-        '<div class="field"><label for="q-apps">Programs and games</label><textarea id="q-apps" rows="5" placeholder="For example: Photoshop, Premiere Pro, QuickBooks, Microsoft Teams, Excel, Fortnite">' + esc(A.apps) + '</textarea></div>';
+        '<div class="field"><label for="q-apps">Programs and games</label><textarea id="q-apps" rows="5" placeholder="For example: Photoshop, Premiere Pro, QuickBooks, Microsoft Teams, Excel, Fortnite">' + esc(A.apps) + '</textarea></div>' +
+        (music() ? '<div class="qmusic"><h3 class="qsub">Your music setup <small>(optional)</small></h3>' +
+          '<h3 class="qsub">How do you make music?</h3>' + chips('rec', REC, 'How do you make music') +
+          '<h3 class="qsub">How big are your projects? <small>(pick any)</small></h3>' + chips('proj', PROJ, 'Project size') +
+          '<div class="field" style="margin-top:20px"><label for="q-iface">Audio interface <small>(brand and model, if you have one)</small></label><input id="q-iface" value="' + esc(A.iface) + '" placeholder="For example: Focusrite Scarlett 2i2, UA Apollo Twin, or none yet" /></div>' +
+          '<p class="fine">Recording in the same room as the PC? We\'ll pick quiet parts and fans to keep its noise down.</p></div>' : '');
     },
     function () {
       return '<h2 class="qh">Look and features</h2><p class="qp">All optional. Skip anything you don\'t care about.</p>' +
@@ -416,6 +425,7 @@ function statsHTML(rows, empty) {
     },
     function () {
       var rows = [['Use', list(A.uses), 0], ['Programs and games', A.apps, 1], ['Case and features', lookText() || 'No preference', 2], ['Parts budget', list(A.budget), 3]];
+      if (music() && musicText()) rows.splice(2, 0, ['Music setup', musicText(), 1]);
       if (A.win.length) rows.push(['Windows license', A.win[0], 3]);
       if (A.have) rows.push(['Using now', A.have, 2]);
       return '<h2 class="qh">Here\'s what you told us</h2><dl class="brief">' + rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1] || '–') + '</dd><button type="button" class="link qedit" data-go="' + r[2] + '">Edit</button></div>'; }).join('') + '</dl>' +
@@ -432,7 +442,7 @@ function statsHTML(rows, empty) {
     return p.length ? p.join(', ').replace(/^./, function (c) { return c.toUpperCase(); }) : '';
   }
   function grab() {
-    ['apps', 'have', 'notes', 'name', 'phone', 'email', 'bizname'].forEach(function (k) { var el = document.getElementById('q-' + k); if (el) A[k] = el.value.replace(/[<>]/g, '').trim(); });
+    ['apps', 'iface', 'have', 'notes', 'name', 'phone', 'email', 'bizname'].forEach(function (k) { var el = document.getElementById('q-' + k); if (el) A[k] = el.value.replace(/[<>]/g, '').trim(); });
   }
   function check() {
     if (step === 0 && !A.uses.length) return 'Pick what this PC is for.';
@@ -494,9 +504,9 @@ function statsHTML(rows, empty) {
     if (document.getElementById('q-bot').value || form.dataset.sending) return; form.dataset.sending = '1';
     next.disabled = true; next.textContent = 'Sending…';
     try {
-      await ppcSend({ subject: 'New custom build request from ' + A.name + (A.bizname ? ' (' + A.bizname + ')' : ''), name: A.name, phone: A.phone, email: A.email, preferred_contact: list(A.reach),
+      await ppcSend(Object.assign({ subject: 'New custom build request from ' + A.name + (A.bizname ? ' (' + A.bizname + ')' : ''), name: A.name, phone: A.phone, email: A.email, preferred_contact: list(A.reach),
         business_name: A.bizname || '(not a business)', uses: list(A.uses), programs_and_games: A.apps,
-        case_and_features: lookText() || 'No preference', parts_budget: list(A.budget), windows_license: A.win[0] || 'Not answered', parts_they_have: A.have || 'None', notes: A.notes || '(none)' });
+        case_and_features: lookText() || 'No preference', parts_budget: list(A.budget), windows_license: A.win[0] || 'Not answered', parts_they_have: A.have || 'None', notes: A.notes || '(none)' }, music() ? { music_recording: A.rec[0] || 'Not answered', music_project_size: list(A.proj) || 'Not answered', audio_interface: A.iface || 'Not answered' } : {}));
       form.style.display = 'none';
       document.getElementById('q-sent').style.display = 'block';
       document.getElementById('q-sent-title').focus();
