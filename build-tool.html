@@ -68,6 +68,8 @@ td.x{width:36px}
   </div>
   <div class="grid" style="margin-top:12px">
     <div><label for="labor">Build labor ($)</label><input id="labor" type="number" min="0" step="1" value="150" /></div>
+    <div><label for="dtown">Delivery town</label><input id="dtown" placeholder="Greenfield" /></div>
+    <div><label for="delivery">Delivery ($) <span class="hint">0 in Greenfield, 45 in Franklin County</span></label><input id="delivery" type="number" min="0" step="1" value="45" /></div>
   </div>
 
   <h2>4. Add-ons</h2>
@@ -194,7 +196,7 @@ document.getElementById('parse').onclick=async function(){
 function load(d){
   rows.innerHTML='';(d.parts||[]).forEach(addRow);
   document.getElementById('title').value=d.title||'';document.getElementById('cname').value=d.name||'';
-  document.getElementById('list').value=d.list||'';document.getElementById('labor').value=d.labor!=null?d.labor:150;
+  document.getElementById('list').value=d.list||'';document.getElementById('labor').value=d.labor!=null?d.labor:150;document.getElementById('dtown').value=d.town||'';document.getElementById('delivery').value=d.delivery!=null?d.delivery:45;
   document.getElementById('notes').value=d.notes||'';
   var boxes=document.querySelectorAll('#addons .addon');boxes.forEach(function(b){b.children[0].checked=false;});
   (d.addons||[]).forEach(function(a,i){var b=boxes[Math.min(i,boxes.length-1)];var match=Array.prototype.find.call(boxes,function(x){return x.children[1].value===a.label;})||b;match.children[0].checked=true;match.children[1].value=a.label;match.children[2].value=a.price;});
@@ -208,7 +210,7 @@ document.getElementById('make').onclick=async function(){
   var addons=[];document.querySelectorAll('#addons .addon').forEach(function(a){var c=a.children;if(c[0].checked&&c[1].value.trim())addons.push({label:c[1].value.trim(),price:parseFloat(c[2].value)||0});});
   var d={v:1,title:document.getElementById('title').value.trim(),name:document.getElementById('cname').value.trim(),
     date:new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}),list:document.getElementById('list').value.trim(),
-    parts:parts,labor:parseFloat(document.getElementById('labor').value)||0,addons:addons,notes:document.getElementById('notes').value.trim()};
+    parts:parts,labor:parseFloat(document.getElementById('labor').value)||0,town:document.getElementById('dtown').value.trim(),delivery:parseFloat(document.getElementById('delivery').value)||0,addons:addons,notes:document.getElementById('notes').value.trim()};
   var url=location.origin.replace(/\/$/,'')+'/build.html#'+(await PPC.encode(d));
   if(location.protocol==='file:')url='https://precisionpcma.com/build.html#'+url.split('#')[1];
   document.getElementById('link').value=url;document.getElementById('open').href=url;

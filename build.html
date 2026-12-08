@@ -173,6 +173,10 @@ function render(d){
   var labor=parseFloat(d.labor)||0;
   var addTotal=addons.reduce(function(t,a){return t+(parseFloat(a.price)||0);},0);
   var service=labor+addTotal;
+  var hasDel=d.delivery!=null, del=hasDel?(parseFloat(d.delivery)||0):0, dname='Delivery'+(d.town?' ('+esc(d.town)+')':'');
+  var delRow=hasDel?'<div><span>'+dname+'</span><span>'+(del?PPC.money(del):'Free')+'</span></div>':'';
+  var delPlus=del?', plus '+PPC.money(del)+' for delivery,':'';
+  var delLater=del?' Delivery ('+PPC.money(del)+') is paid when we bring it to you.':'';
   var rows=parts.map(function(p){
     var url=safeUrl(p.url), store=p.store?'Quoted at '+esc(p.store):'';
     var link=url?'<a href="'+esc(url)+'" target="_blank" rel="noopener">See live prices</a>':'';
@@ -186,14 +190,14 @@ function render(d){
    (list?'<a class="btn btn-quiet" href="'+esc(list)+'" target="_blank" rel="noopener">Compare live prices</a>':'')+'</div>'+
    '<div class="parts">'+rows+'</div>'+
    '<div class="totals"><div><span>Parts, at quoted prices</span><span>'+PPC.money(partsTotal)+'</span></div>'+
-   '<div><span>Build labor</span><span>'+PPC.money(labor)+'</span></div>'+addRows+
-   '<div class="grand"><span>Estimated total</span><span>'+PPC.money(partsTotal+service)+'</span></div></div>'+
-   '<p class="price-note">Part prices change daily, so the parts total is an estimate from the day we quoted it. Check live prices before ordering. Build labor is fixed, and add-ons are priced as listed. Every build includes stress testing and lifetime build support.</p>'+
+   '<div><span>Build labor</span><span>'+PPC.money(labor)+'</span></div>'+addRows+delRow+
+   '<div class="grand"><span>Estimated total</span><span>'+PPC.money(partsTotal+service+del)+'</span></div></div>'+
+   '<p class="price-note">Part prices change daily, so the parts total is an estimate from the day we quoted it. Check live prices before ordering. Build labor is fixed, and add-ons are priced as listed. Delivery is the service call for your town (free in Greenfield). Every build includes stress testing and lifetime build support.</p>'+
    (d.notes?'<div class="notes"><h2>Notes from Ben</h2><p>'+esc(d.notes).replace(/\n/g,'<br>')+'</p></div>':'')+
    '<section class="options"><h2>How do you want to get the parts?</h2>'+
    '<form id="approve-form" novalidate><div class="option-grid">'+
-   '<label class="option"><input type="radio" name="order" value="I\'ll order the parts myself" /><h3>Order them yourself <small>No fee</small></h3><p>Use the links above to buy each part in your name, shipped to you or to us. You pay us '+PPC.money(service)+' for labor and add-ons when we deliver the finished PC.</p></label>'+
-   '<label class="option"><input type="radio" name="order" value="Order the parts for me" /><h3>We order them for you <small>+ '+PPC.money(HANDLING_FEE)+'</small></h3><p>We buy the exact parts at cost and hand you the receipts. The whole build, parts, handling fee and labor, is paid upfront by cash, check or bank transfer before we order: '+PPC.money(partsTotal+HANDLING_FEE+service)+' at today\'s prices. Parts and the fee aren\'t refundable once ordered.</p></label>'+
+   '<label class="option"><input type="radio" name="order" value="I\'ll order the parts myself" /><h3>Order them yourself <small>No fee</small></h3><p>Use the links above to buy each part in your name, shipped to you or to us. You pay us '+PPC.money(service)+' for labor and add-ons'+delPlus+' when we deliver the finished PC.</p></label>'+
+   '<label class="option"><input type="radio" name="order" value="Order the parts for me" /><h3>We order them for you <small>+ '+PPC.money(HANDLING_FEE)+'</small></h3><p>We buy the exact parts at cost and hand you the receipts. The whole build, parts, handling fee and labor, is paid upfront by cash, check or bank transfer before we order: '+PPC.money(partsTotal+HANDLING_FEE+service)+' at today\'s prices. Parts and the fee aren\'t refundable once ordered.'+delLater+'</p></label>'+
    '</div><div class="approve"><div class="row"><div class="field"><label for="a-name">Your name</label><input id="a-name" autocomplete="name" /></div><div class="field"><label for="a-phone">Phone</label><input id="a-phone" type="tel" autocomplete="tel" /></div></div>'+
    '<div class="field"><label for="a-email">Email</label><input id="a-email" type="email" autocomplete="email" /></div>'+
    '<div class="field"><label for="a-msg">Changes or questions <small>(optional)</small></label><textarea id="a-msg"></textarea></div>'+
@@ -219,7 +223,7 @@ async function approve(d,partsTotal,service){
     var res=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:'Build approved: '+(d.title||'custom build')+' ('+name+')',from_name:'Precision PC Website',
         name:name,phone:phone,email:email,parts_option:pick.value,build:d.title||'',quoted:d.date||'',
-        parts_total_quoted:PPC.money(partsTotal),labor_and_addons:PPC.money(service),sheet_link:location.href,message:v('a-msg')||'(none)'})});
+        parts_total_quoted:PPC.money(partsTotal),labor_and_addons:PPC.money(service),delivery:(d.delivery!=null?(d.town?d.town+': ':'')+PPC.money(parseFloat(d.delivery)||0):'Not on sheet'),sheet_link:location.href,message:v('a-msg')||'(none)'})});
     var data=await res.json();
     if(data.success){document.getElementById('approve-form').style.display='none';document.getElementById('a-sent').style.display='block';document.getElementById('a-sent-title').focus();}
     else throw new Error(data.message||'failed');
