@@ -272,17 +272,15 @@ var PPC_FAIL = 'That didn\'t go through. Check your connection and try again, or
     var ex = picked('extras');
     var tuning = ex.some(function (e) { return /tuning/i.test(e); });
     var cables = ex.some(function (e) { return /cables/i.test(e); });
-    var order = ex.some(function (e) { return /order the parts/i.test(e); });
     board.querySelector('.s-ram').classList.toggle('lit', tuning || ex.length > 0);
     board.querySelector('.s-ram small').textContent = tuning ? 'Tuned timings' : (ex.length ? 'XMP or EXPO' : '');
     board.querySelector('.s-psu').classList.toggle('lit', cables || ex.length > 0);
     board.querySelector('.s-psu small').textContent = cables ? 'Sleeved cables' : (ex.length ? 'Sized to the build' : '');
-    var total = 150, rows = '<div><span>Build labor</span><span>$150</span></div>';
+    var total = 175, rows = '<div><span>Build labor</span><span>$175</span></div>';
     if (tuning) { total += 149; rows += '<div><span>Advanced tuning</span><span>from $149</span></div>'; }
     if (cables) { total += 15; rows += '<div><span>Sleeved or custom cables</span><span>$15</span></div>'; }
-    if (order) { total += 25; rows += '<div><span>We order the parts</span><span>$25</span></div>'; }
     var b = picked('budget');
-    rows += '<div class="tot"><span>Labor, add-ons and fees</span><span>' + (tuning ? 'from ' : '') + money(total) + '</span></div>';
+    rows += '<div class="tot"><span>Labor and add-ons</span><span>' + (tuning ? 'from ' : '') + money(total) + '</span></div>';
     board.querySelector('.estimate').innerHTML = rows + '<p>Parts: ' + (b.length ? b[0] : 'your budget') + ', bought at cost. Exact parts and prices come on your build sheet.</p>';
   }
   form.addEventListener('change', update);
