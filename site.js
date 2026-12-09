@@ -372,7 +372,7 @@ function statsHTML(rows, empty) {
   var COLOR = [['Black','#111'],['White','#f2f2f2'],['Gray','#8a8d93'],['Pink','#f4a7c3'],['Blue','#3d7bf0'],['Green','#3fae6a'],['Red','#d93a3a'],['Purple','#8b5cf6'],['Other',''],['No preference','']];
   var LIGHT = ['No lights','One color','Full RGB','No preference'];
   var LOOK = ['Front USB-C','Wi-Fi and Bluetooth','Lots of storage','Room to upgrade later'];
-  var WIN = ['I have one','I need one','Not sure'];
+  var WIN = ['Windows 11, No license (add one later)','Windows 11 Home license (+$140)','Windows 11 Pro license (+$175)','I have my own license','Not sure'];
   var SINGLE = { prio: 1, size: 1, win: 1, rec: 1 };
   var REC = ['Record vocals or instruments','Mostly software instruments','Both'];
   var PROJ = ['Small and simple','Lots of tracks and plugins','Big sample libraries (orchestral, pianos, drums)','Not sure'];
@@ -420,13 +420,13 @@ function statsHTML(rows, empty) {
     },
     function () {
       return '<h2 class="qh">What\'s your parts budget?</h2><p class="qp">Pick the range or ranges that fit. Parts only. Build labor is listed separately on your build sheet.</p>' + chips('budget', BUD, 'Parts budget') +
-        '<h3 class="qsub">Windows license</h3>' + chips('win', WIN, 'Windows license') +
+        '<h3 class="qsub">Windows 11</h3><p class="qp">Every build comes with Windows 11 installed, but it isn&#x27;t licensed until a license is added. Until then it shows an &quot;Activate Windows&quot; watermark and locks personalization. Our licenses are genuine Microsoft licenses made for one PC (called OEM): we activate it and email you the key.</p>' + chips('win', WIN, 'Windows 11') +
         '<div class="field" style="margin-top:20px"><label for="q-notes">Anything else? <small>(optional)</small></label><textarea id="q-notes" placeholder="A deadline, a case you like, how many years you want it to last">' + esc(A.notes) + '</textarea></div>';
     },
     function () {
       var rows = [['Use', list(A.uses), 0], ['Programs and games', A.apps, 1], ['Case and features', lookText() || 'No preference', 2], ['Parts budget', list(A.budget), 3]];
       if (music() && musicText()) rows.splice(2, 0, ['Music setup', musicText(), 1]);
-      if (A.win.length) rows.push(['Windows license', A.win[0], 3]);
+      if (A.win.length) rows.push(['Windows 11', A.win[0], 3]);
       if (A.have) rows.push(['Using now', A.have, 2]);
       return '<h2 class="qh">Here\'s what you told us</h2><dl class="brief">' + rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1] || '–') + '</dd><button type="button" class="link qedit" data-go="' + r[2] + '">Edit</button></div>'; }).join('') + '</dl>' +
         '<h3 class="qsub">Where should we send your build sheet?</h3>' +
