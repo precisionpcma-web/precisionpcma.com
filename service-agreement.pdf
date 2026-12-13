@@ -3,7 +3,7 @@
 1 0 obj
 <<
 /Producer (pypdf)
-/Title (Precision PC Service Agreement v2\0567\0560)
+/Title (Precision PC Service Agreement v1\0561\0560)
 /Author (Precision PC)
 >>
 endobj
@@ -40,7 +40,7 @@ endobj
 endobj
 5 0 obj
 <<
-/Length 13798
+/Length 13791
 >>
 stream
 q
@@ -913,7 +913,7 @@ BT
 ET
 BT
 1 0 0 1 222.96 257 Tm
-(PARTS PAID UPFRONT  \044) Tj
+(PAID UPFRONT \044) Tj
 T*
 ET
 0.6 0.6 0.6 RG
@@ -1304,7 +1304,7 @@ T*
 ET
 BT
 1 0 0 1 419.517 19.7 Tm
-(Service Agreement \046 Work Order v2\0567\0560  \174  Page 1 of 2) Tj
+(Service Agreement \046 Work Order v1\0561\0560  \174  Page 1 of 2) Tj
 T*
 ET
 0.35 0.35 0.35 rg
@@ -1636,7 +1636,7 @@ endobj
 endobj
 24 0 obj
 <<
-/Length 14825
+/Length 15095
 >>
 stream
 q
@@ -1856,19 +1856,19 @@ T*
 (before continuing\056 The customer confirms they own the device or have the authority to approve service\056 Before a visit\054 Precision PC confirms the service\055call price) Tj
 T*
 0 Tw
-0.013876 Tw
-(in writing with a link to these terms \050precisionpcma\056com\051\073 booking after that is agreement to them\056 A reply such as \042OK\042 or \042YES\042 by email or text is the customer\047s) Tj
+0.065943 Tw
+(in writing with a link to these terms \050precisionpcma\056com\051\073 booking the visit after that means the customer agrees to these terms\056 A reply such as \042OK\042 or \042YES\042 by) Tj
 T*
 0 Tw
-0.058614 Tw
-(electronic signature\056 No device is taken for bench work until this form is signed\056 For a custom build\054 the customer approves the build sheet by email and signs this) Tj
+-0.038014 Tw
+(email or text is the customer\047s electronic signature\056 No device is taken for bench work until this form is signed\056 For a custom build\054 the customer approves the build) Tj
 T*
 0 Tw
-0.811829 Tw
-(form\054 on paper or electronically \050such as a signature added to this PDF\051\054 before any parts are ordered\056 If the device owner is under 18\054 a parent or guardian) Tj
+0.216193 Tw
+(sheet by email and signs this form\054 on paper or electronically \050such as a signature added to this PDF\051\054 before any parts are ordered\056 If the device owner is under) Tj
 T*
 0 Tw
-(approves the work\054 signs this form and pays\054 and is the customer under this agreement\056) Tj
+(18\054 a parent or guardian approves the work\054 signs this form and pays\054 and is the customer under this agreement\056) Tj
 T*
 ET
 Q
@@ -1891,19 +1891,19 @@ BT
 1 0 0 1 0 30 Tm
 /F1-2 7.6 Tf
 9.4 TL
--0.0994 Tw
-(The customer is responsible for backing up all data before service\056 Precision PC is not responsible for the loss or corruption of data\054 software\054 or settings\054 including) Tj
+0.501877 Tw
+(The customer is responsible for backing up all data before service\056 Precision PC is not responsible for the loss or corruption of data\054 software\054 or settings\056 This) Tj
 T*
 0 Tw
-0.293409 Tw
-(from failing drives\054 malware cleanup\054 operating system repairs\054 or the repair work itself\054 except for gross negligence or willful misconduct \050Section 4\051\056 The device) Tj
+1.431757 Tw
+(includes losses from failing drives\054 malware cleanup\054 operating system repairs\054 or the repair work itself\056 This does not apply to gross negligence or willful) Tj
 T*
 0 Tw
-0.873141 Tw
-(and its files are accessed only to complete the requested work and are not copied\054 shared\054 or retained\054 except where the service requires it \050such as a data) Tj
+0.740224 Tw
+(misconduct \050Section 4\051\056 The device and its files are accessed only to complete the requested work and are not copied\054 shared\054 or retained\054 except where the) Tj
 T*
 0 Tw
-(transfer\051\073 temporary copies are deleted afterward\056) Tj
+(service requires it \050such as a data transfer\051\073 temporary copies are deleted afterward\056) Tj
 T*
 ET
 Q
@@ -1926,27 +1926,27 @@ BT
 1 0 0 1 0 48.8 Tm
 /F1-2 7.6 Tf
 9.4 TL
--0.024421 Tw
-(Electronics\054 especially older devices and laptops\054 can fail during disassembly\054 cleaning\054 thermal material replacement\054 BIOS updates\054 or testing\056 Components may) Tj
+0.063979 Tw
+(Electronics\054 especially older devices and laptops\054 can fail during disassembly\054 cleaning\054 replacing the heat\055transfer material\054 updating the BIOS \050startup software\051\054) Tj
 T*
 0 Tw
-0.43592 Tw
-(already be worn\054 fragile\054 or damaged in ways that cannot be seen beforehand\056 Precision PC will work with reasonable care\054 but cannot guarantee that a device) Tj
+0.842317 Tw
+(or testing\056 Components may already be worn\054 fragile\054 or damaged in ways that cannot be seen beforehand\056 Precision PC will work with reasonable care\054 but) Tj
 T*
 0 Tw
-1.2292 Tw
-(with an existing fault\054 age\055related wear\054 or hidden damage will survive service or be repairable\056 Precision PC is not responsible for pre\055existing damage or) Tj
+0.065344 Tw
+(cannot guarantee that a device with an existing fault\054 age\055related wear\054 or hidden damage will survive service or be repairable\056 Precision PC is not responsible for) Tj
 T*
 0 Tw
-0.74261 Tw
-(conditions\054 including brittle plastics\054 worn ribbon cables\054 stripped or seized screws\054 failing components\054 liquid damage\054 or earlier repairs by others\056 Opening or) Tj
+0.059333 Tw
+(pre\055existing damage or conditions\054 including brittle plastics\054 worn internal cables\054 stripped or stuck screws\054 failing components\054 liquid damage\054 or earlier repairs by) Tj
 T*
 0 Tw
-0.119048 Tw
-(servicing a device may affect manufacturer warranty coverage\073 the customer should check with the manufacturer first and accepts that risk\056 Tuning \050overclocking\054) Tj
+0.535436 Tw
+(others\056 Opening or servicing a device may affect manufacturer warranty coverage\073 the customer should check with the manufacturer first and accepts that risk\056) Tj
 T*
 0 Tw
-(undervolting\051 is stability\055tested before return\054 but results vary by hardware and no specific gain is guaranteed\056) Tj
+(Tuning \050overclocking or undervolting\054 to run faster or cooler\051 is tested for stability before return\054 but results vary by hardware and no specific gain is guaranteed\056) Tj
 T*
 ET
 Q
@@ -1969,19 +1969,19 @@ BT
 1 0 0 1 0 30 Tm
 /F1-2 7.6 Tf
 9.4 TL
--0.023941 Tw
-(To the extent permitted by Massachusetts law\054 Precision PC\047s total liability for any claim related to the services is limited to the greater of the amount the customer) Tj
+0.560631 Tw
+(To the extent permitted by Massachusetts law\054 Precision PC\047s total liability for any claim related to the services is limited to whichever is more\072 the amount the) Tj
 T*
 0 Tw
-0.103943 Tw
-(paid for the service in question or \044250\056 Precision PC is not liable for indirect or consequential losses\054 such as lost data\054 lost income or downtime\056 These limits do) Tj
+-0.095719 Tw
+(customer paid for the service in question\054 or \044250\056 Precision PC is not liable for indirect or consequential losses\054 such as lost data\054 lost income or downtime\056 These) Tj
 T*
 0 Tw
-0.34727 Tw
-(not apply to bodily injury\054 gross negligence or willful misconduct\054 and nothing in this agreement limits any right under Massachusetts consumer protection law or) Tj
+0.016835 Tw
+(limits do not apply to bodily injury\054 gross negligence or willful misconduct\054 and nothing in this agreement limits any right under Massachusetts consumer protection) Tj
 T*
 0 Tw
-(any other right that cannot be waived\056) Tj
+(law or any other right that cannot be waived\056) Tj
 T*
 ET
 Q
@@ -2008,16 +2008,16 @@ BT
 (Precision PC\047s labor\054 and any parts Precision PC supplies\054 are covered for 30 days from the date the work is completed\054 or from the date the device is returned for) Tj
 T*
 0 Tw
-0.027943 Tw
-(bench work\056 If the same problem comes back within that time\054 Precision PC will fix it again at no charge\054 including the trip\056 The guarantee does not cover anything) Tj
+-0.047514 Tw
+(bench work\056 If the same problem comes back within that time\054 Precision PC will fix it again at no charge\054 including the trip\056 The guarantee does not cover\072 anything) Tj
 T*
 0 Tw
 0.469138 Tw
-(the customer causes afterward \050such as a drop\054 a spill\054 or their own overclocking or other changes\051\054 unrelated faults\054 parts the customer supplies for a build\054 or) Tj
+(the customer causes afterward \050such as a drop\054 a spill\054 or their own overclocking or other changes\051\073 unrelated faults\073 parts the customer supplies for a build\073 or) Tj
 T*
 0 Tw
 0.760933 Tw
-(parts that carry a manufacturer\047s warranty \050those follow the manufacturer\047s terms\054 with Precision PC\047s help\051\073 Precision PC\047s labor to fix a problem it caused is) Tj
+(parts that carry a manufacturer\047s warranty \050those follow the manufacturer\047s terms\054 with Precision PC\047s help\051\056 Precision PC\047s labor to fix a problem it caused is) Tj
 T*
 0 Tw
 0.809677 Tw
@@ -2063,67 +2063,67 @@ T*
 (returned payment\054 within 7 days of notice\056 Unlisted work is billed at Precision PC\047s posted hourly rate\054 per the approved estimate\056 Each visit includes up to about) Tj
 T*
 0 Tw
-0.10512 Tw
-(30 minutes of on\055site work\073 longer work is done at the bench or\054 if it can only be done on site\054 billed hourly \0501\055hour minimum\051 with the customer\047s approval\056 No fix\054) Tj
+0.196276 Tw
+(30 minutes of on\055site work\073 longer work is done at the workbench\056 If it can only be done on site\054 it is billed hourly \0501\055hour minimum\051 with the customer\047s approval\056) Tj
 T*
 0 Tw
-0.119686 Tw
-(no repair fee\072 there is no repair charge if the reported problem is not resolved\073 the service call still applies\056 For custom builds\054 Precision PC orders every new part) Tj
+0.391386 Tw
+(No fix\054 no repair fee\072 there is no repair charge if the reported problem is not resolved\073 the service call still applies\056 For custom builds\054 Precision PC orders every) Tj
 T*
 0 Tw
--0.064756 Tw
-(at cost\054 with receipts\056 The parts\054 any Windows license\054 build labor and add\055ons are paid by cash\054 check \050once it clears\051 or bank transfer before anything is ordered\056) Tj
+-0.092571 Tw
+(new part at cost\054 with receipts\056 The parts\054 any Windows license\054 build labor and add\055ons are paid by cash\054 check \050once it clears\051 or bank transfer before anything is) Tj
 T*
 0 Tw
-0.664108 Tw
-(Parts the customer owns may be used\073 Precision PC checks them\054 arranges to collect them after this form is signed\054 tests used ones before ordering the rest) Tj
+0.062831 Tw
+(ordered\056 Parts the customer owns may be used\073 Precision PC checks them\054 arranges to collect them after this form is signed\054 tests used ones before ordering the) Tj
 T*
 0 Tw
--0.05535 Tw
-(where possible\054 and updates the build sheet if one fails or does not fit\056 A build sheet is valid for 48 hours from when it is emailed\073 after that it expires\054 and Precision) Tj
+0.525338 Tw
+(rest where possible\054 and updates the build sheet if one fails or does not fit\056 A build sheet is valid for 48 hours from when it is emailed\073 after that it expires\054 and) Tj
 T*
 0 Tw
-0.070483 Tw
-(PC sends an updated build sheet before anything is ordered\056 If the parts total rises by more than \04425 before ordering\054 Precision PC will ask first\056 Parts for a repair) Tj
+0.279215 Tw
+(Precision PC sends an updated build sheet before anything is ordered\056 If the parts total rises by more than \04425 before ordering\054 Precision PC will ask first\056 Parts) Tj
 T*
 0 Tw
-0.732963 Tw
-(under \044100 are billed with the repair\073 larger parts orders are paid before ordering \050by check\054 once it clears\051\056 If a build is cancelled before anything is ordered\054) Tj
+0.391255 Tw
+(for a repair under \044100 are billed with the repair\073 larger parts orders are paid before ordering \050by check\054 once it clears\051\056 If a build is cancelled before anything is) Tj
 T*
 0 Tw
-0.013215 Tw
-(everything paid is refunded\056 Once Precision PC orders parts or a Windows license\054 their cost is not refundable\056 Build labor and add\055ons are refunded if the build is) Tj
+0.335296 Tw
+(ordered\054 everything paid is refunded\056 Once Precision PC orders parts or a Windows license\054 their cost is not refundable\056 Build labor and add\055ons are refunded if) Tj
 T*
 0 Tw
-0.388711 Tw
-(cancelled before work begins\056 If a build is cancelled\054 the customer takes the parts\073 on request\054 Precision PC will try to return them and pass along whatever the) Tj
+0.631329 Tw
+(the build is cancelled before work begins\056 If a build is cancelled\054 the customer takes the parts\073 on request\054 Precision PC will try to return them and pass along) Tj
 T*
 0 Tw
-0.419738 Tw
-(retailer refunds\054 minus restocking fees and return shipping\056 Devices and builds are released once the amount due is paid in full \050a check counts as payment\051\073 a) Tj
+0.289662 Tw
+(whatever the retailer refunds\054 minus restocking fees and return shipping\056 Devices and builds are released once the amount due is paid in full \050a check counts as) Tj
 T*
 0 Tw
-0.047046 Tw
-(partial payment does not release them\056 Invoices are itemized \050work done\054 each part marked new\054 used or rebuilt with its cost\054 labor hours or flat price\054 technician\051\056) Tj
+-0.074966 Tw
+(payment\051\073 a partial payment does not release them\056 Each invoice lists the work done\054 each part \050new\054 used or rebuilt\051 with its cost\054 the labor hours or flat price\054 and) Tj
 T*
 0 Tw
-0.478 Tw
-(Each visit has one service\055call fee\054 set by town and confirmed at booking\056 It is separate from\054 and not credited toward\054 any repair\056 It covers the trip out and\054 for) Tj
+-0.019892 Tw
+(the technician\056 Each visit has one service\055call fee\054 set by town and confirmed at booking\072 free in Greenfield and nearby towns\054 \04435 farther out\054 otherwise quoted\056 It) Tj
 T*
 0 Tw
--0.018874 Tw
-(bench work\054 the return\054 whether or not the repair goes ahead\056 Trips to finish the job or under the 30\055day guarantee are included\056 Delivering a finished custom build) Tj
+0.011133 Tw
+(is separate from\054 and not credited toward\054 any repair\056 It covers the trip out and\054 for bench work\054 the return\054 whether or not the repair goes ahead\056 Trips to finish the) Tj
 T*
 0 Tw
-0.232871 Tw
-(is a visit and uses the service call for the customer\047s town \050none in Greenfield\051\054 listed on the build sheet before approval\056 Greenfield visits have no service call\056 A) Tj
+0.083867 Tw
+(job or under the 30\055day guarantee are included\056 Delivering a custom build uses the service call for the customer\047s town\054 listed on the build sheet\054 paid upfront and) Tj
 T*
 0 Tw
-0.201779 Tw
-(new problem or an extra trip the customer asks for is a new service call\056 Cancelling an appointment is free\056 If no one is present 15 minutes after the appointment) Tj
+0.580731 Tw
+(refundable until delivery\056 A new problem or an extra trip the customer asks for is a new service call\056 Cancelling an appointment is free\056 If no one is present 15) Tj
 T*
 0 Tw
-(time \050or after Precision PC arrives\054 if running late\051 and the customer did not cancel\054 the service call for that trip may be charged \050Greenfield visits have no charge\051\056) Tj
+(minutes after the appointment time \050or after Precision PC arrives\054 if running late\051 and the customer did not cancel\054 the service call for that trip may be charged\056) Tj
 T*
 ET
 Q
@@ -2177,11 +2177,11 @@ T*
 (at no extra charge\056 If a device is not taken back\054 Precision PC sends at least two written notices by two methods\054 with any amount owed\054 and stores it for at least) Tj
 T*
 0 Tw
-0.796629 Tw
-(90 days\056 After that\054 it may enforce its lien or dispose of the device only as Massachusetts law allows\073 any proceeds above the amount owed are held for the) Tj
+0.194057 Tw
+(90 days\056 After that\054 it may enforce its lien \050its legal claim for unpaid charges\051 or dispose of the device only as Massachusetts law allows\073 any proceeds above the) Tj
 T*
 0 Tw
-(customer\056 Only the customer named on the front\054 or a person the customer authorizes in writing\054 may receive the device\056) Tj
+(amount owed are held for the customer\056 Only the customer named on the front\054 or a person the customer authorizes in writing\054 may receive the device\056) Tj
 T*
 ET
 Q
@@ -2193,7 +2193,7 @@ BT
 ET
 BT
 1 0 0 1 34 107.1 Tm
-(8\056 Lifetime Build Support) Tj
+(8\056 1\055Year Hardware Assembly Support) Tj
 T*
 ET
 q
@@ -2204,15 +2204,15 @@ BT
 1 0 0 1 0 20.6 Tm
 /F1-2 7.6 Tf
 9.4 TL
-0.200557 Tw
-(Custom builds include free troubleshooting and diagnosis by email or text\054 help with manufacturer warranty claims \050RMAs\051\054 one dust\055out per year\054 and driver and) Tj
+-0.038014 Tw
+(For 1 year from delivery\054 with no service call or labor charge\054 Precision PC fixes faults in the build\047s physical assembly\054 cabling\054 or BIOS or boot setup and handles) Tj
 T*
 0 Tw
-0.04072 Tw
-(BIOS updates for as long as the original customer owns the PC\056 Replacement parts are not included unless covered by the manufacturer\047s warranty\054 and any visit) Tj
+0.458933 Tw
+(manufacturer\055defect warranty claims \050not damage\051\073 replacement parts come from the manufacturer\047s warranty\056 Not covered\072 third\055party software\054 DAW or game) Tj
 T*
 0 Tw
-(uses the service call for the customer\047s town\056 This support is a service commitment\054 not a warranty on the parts\056) Tj
+(plugins\054 Windows updates\054 damage or changes by the customer\054 and customer\055supplied parts\056 This support is a service commitment\054 not a warranty on the parts\056) Tj
 T*
 ET
 Q
@@ -2260,7 +2260,7 @@ T*
 ET
 BT
 1 0 0 1 419.517 19.7 Tm
-(Service Agreement \046 Work Order v2\0567\0560  \174  Page 2 of 2) Tj
+(Service Agreement \046 Work Order v1\0561\0560  \174  Page 2 of 2) Tj
 T*
 ET
 Q
@@ -2293,27 +2293,27 @@ xref
 0000000196 00000 n 
 0000000245 00000 n 
 0000000498 00000 n 
-0000014349 00000 n 
-0000014463 00000 n 
-0000014570 00000 n 
-0000014677 00000 n 
-0000014784 00000 n 
-0000014897 00000 n 
-0000015633 00000 n 
-0000015860 00000 n 
-0000022500 00000 n 
-0000023248 00000 n 
-0000023936 00000 n 
-0000024155 00000 n 
-0000030711 00000 n 
-0000031456 00000 n 
-0000031569 00000 n 
-0000031685 00000 n 
-0000048119 00000 n 
-0000053016 00000 n 
-0000053402 00000 n 
-0000068281 00000 n 
-0000068389 00000 n 
+0000014342 00000 n 
+0000014456 00000 n 
+0000014563 00000 n 
+0000014670 00000 n 
+0000014777 00000 n 
+0000014890 00000 n 
+0000015626 00000 n 
+0000015853 00000 n 
+0000022493 00000 n 
+0000023241 00000 n 
+0000023929 00000 n 
+0000024148 00000 n 
+0000030704 00000 n 
+0000031449 00000 n 
+0000031562 00000 n 
+0000031678 00000 n 
+0000048112 00000 n 
+0000053009 00000 n 
+0000053395 00000 n 
+0000068544 00000 n 
+0000068652 00000 n 
 trailer
 <<
 /Size 27
@@ -2321,5 +2321,5 @@ trailer
 /Info 1 0 R
 >>
 startxref
-68502
+68765
 %%EOF
