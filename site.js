@@ -25,7 +25,7 @@ var WEB3FORMS_KEY = 'b2d3553d-df17-41ff-9ce2-e11c1f78308b';
   var root = document.querySelector('[data-tabs]');
   if (!root) return;
   var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
-  function select(tab, focus) {
+  function select(tab, focus, quiet) {
     tabs.forEach(function (t) {
       var on = t === tab;
       t.setAttribute('aria-selected', on ? 'true' : 'false');
@@ -33,7 +33,7 @@ var WEB3FORMS_KEY = 'b2d3553d-df17-41ff-9ce2-e11c1f78308b';
       document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
     });
     if (focus) tab.focus();
-    if (history.replaceState) history.replaceState(null, '', '#' + tab.id.replace('tab-', ''));
+    if (!quiet && history.replaceState) history.replaceState(null, '', '#' + tab.id.replace('tab-', ''));
   }
   tabs.forEach(function (t, i) {
     t.addEventListener('click', function () { select(t); });
@@ -52,7 +52,9 @@ var WEB3FORMS_KEY = 'b2d3553d-df17-41ff-9ce2-e11c1f78308b';
   }
   window.addEventListener('hashchange', fromHash);
   var initial = location.hash && document.getElementById('tab-' + location.hash.slice(1));
-  select(initial || tabs[0]);
+  if (!initial && /[?&]q=/.test(location.search)) initial = document.getElementById('tab-question');
+  if (!initial && /[?&]use=/.test(location.search)) initial = document.getElementById('tab-build');
+  select(initial || tabs[0], false, true);
   if (initial) setTimeout(function () { root.scrollIntoView({ block: 'start' }); }, 50);
 })();
 
@@ -277,7 +279,7 @@ var PPC_FAIL = 'That didn\'t send. Check your internet and try again, or email p
     board.querySelector('.s-psu').classList.toggle('lit', cables || ex.length > 0);
     board.querySelector('.s-psu small').textContent = cables ? 'Sleeved cables' : (ex.length ? 'Sized to the build' : '');
     var total = 175, rows = '<div><span>Build labor</span><span>$175</span></div>';
-    if (tuning) { total += 149; rows += '<div><span>Advanced tuning</span><span>from $149</span></div>'; }
+    if (tuning) { total += 125; rows += '<div><span>Advanced tuning</span><span>from $125</span></div>'; }
     if (cables) { total += 15; rows += '<div><span>Sleeved or custom cables</span><span>$15</span></div>'; }
     var b = picked('budget');
     rows += '<div class="tot"><span>Labor and add-ons</span><span>' + (tuning ? 'from ' : '') + money(total) + '</span></div>';
@@ -321,28 +323,77 @@ var PPC_FAIL = 'That didn\'t send. Check your internet and try again, or email p
 
 /* ---------- short service request form (home v5) ---------- */
 (function () {
+  /* shared helpers for the request page forms */
+  function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+  function picked(name) { return Array.prototype.slice.call(document.querySelectorAll('input[name="' + name + '"]:checked')).map(function (i) { return i.value; }).join(', '); }
+  function label(sel) { var el = document.getElementById(sel); return el && el.selectedIndex >= 0 ? el.options[el.selectedIndex].text : ''; }
+  function clean(p) { Object.keys(p).forEach(function (k) { if (!p[k]) delete p[k]; }); return p; }
+  var SHORT = { diag: 'Not sure', virus: 'Virus cleanup', windows: 'Windows install', ssd: 'SSD upgrade', onsite: 'Setup at home', other: 'Other repair', 'cpu-thermal': 'Desktop thermal', 'laptop-thermal': 'Laptop thermal', 'tune-basic': 'Basic tune-up', 'tune-adv': 'Advanced tune-up', newpc: 'New PC setup', buying: 'Buying advice', parts: 'Parts list', worth: 'Worth fixing', other_q: 'Other' };
+  var okEmail = function (s) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s); };
+
+  /* arrive with the right service or topic picked: request.html?s=ssd#repair, ?q=parts#question */
+  try {
+    var qs = new URLSearchParams(location.search), s = qs.get('s'), q = qs.get('q');
+    var sv = document.getElementById('r-service'), tp = document.getElementById('a-topic');
+    if (s && sv && sv.querySelector('option[value="' + s + '"]')) sv.value = s;
+    if (q && tp && tp.querySelector('option[value="' + q + '"]')) tp.value = q;
+  } catch (x) {}
+
+  /* repair: the message is only required when we don't know the job yet */
+  var svc = document.getElementById('r-service');
+  function msgRule() {
+    var l = document.getElementById('r-msg-l'); if (!l || !svc) return;
+    var need = svc.value === 'diag' || svc.value === 'other' || svc.value === 'onsite';
+    l.innerHTML = need ? 'What&#x27;s going on?' : 'Anything we should know? <small>(optional)</small>';
+  }
+  if (svc) { svc.addEventListener('change', msgRule); msgRule(); }
+
   var form = document.getElementById('request-form');
-  if (!form) return;
-  form.addEventListener('submit', async function (e) {
+  if (form) form.addEventListener('submit', async function (e) {
     e.preventDefault();
-    var v = function (id) { return document.getElementById(id).value.trim(); };
     var err = document.getElementById('r-err'), btn = document.getElementById('r-btn');
     var show = function (m) { err.textContent = m; err.style.display = 'block'; };
     err.style.display = 'none';
-    var name = v('r-name'), phone = v('r-phone'), email = v('r-email'), town = v('r-town'), device = v('r-device'), msg = v('r-msg');
-    if (!name) { show('Add your name.'); return; }
+    var first = val('r-first'), last = val('r-last'), phone = val('r-phone'), email = val('r-email'), town = val('r-town'), msg = val('r-msg');
+    var key = svc ? svc.value : '', service = svc ? label('r-service') : 'Not given';
+    if (!first || !last) { show('Add your first and last name.'); return; }
     if (phone.replace(/\D/g, '').length < 10) { show('Enter a 10-digit phone number, including area code.'); return; }
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { show('That email address doesn\'t look right. Check it, or leave it blank.'); return; }
-    if (!town) { show('Pick your town. It sets the service call price.'); return; }
-    if (!msg) { show('Tell us a little about what\'s going on.'); return; }
-    if (document.getElementById('r-bot').value) return;
+    if (email && !okEmail(email)) { show('That email address doesn\'t look right. Check it, or leave it blank.'); return; }
+    if (!town) { show('Add your town.'); return; }
+    if (!email && picked('r-reach').indexOf('Email') >= 0) { show('Add your email, or pick another way to reach you.'); return; }
+    if (!msg && (key === 'diag' || key === 'other' || key === 'onsite' || !svc)) { show('Tell us a little about what\'s going on.'); return; }
+    if (document.getElementById('r-bot').value || form.dataset.sending) return; form.dataset.sending = '1';
     btn.disabled = true; btn.textContent = 'Sending…';
     try {
-      await ppcSend({ subject: 'New Precision PC request from ' + name + ' (' + town + ')', name: name, phone: phone, email: email || '(none)', town: town, computer: device || '(not given)', message: msg });
+      /* the job first, contact details last; blank answers are left out */
+      await ppcSend(clean({ subject: 'Repair request: ' + (SHORT[key] || 'Repair') + ', ' + first + ' ' + last + ', ' + town,
+        service: service, computer: val('r-device'), message: msg, best_times: picked('r-times'),
+        first_name: first, last_name: last, town: town, phone: phone, email: email, preferred_contact: picked('r-reach') }));
       form.style.display = 'none';
       document.getElementById('r-sent').style.display = 'block';
       document.getElementById('r-sent-title').focus();
-    } catch (x) { show(PPC_FAIL); btn.disabled = false; btn.textContent = 'Send request'; }
+    } catch (x) { delete form.dataset.sending; show(PPC_FAIL); btn.disabled = false; btn.textContent = 'Send request'; }
+  });
+
+  var ask = document.getElementById('ask-form');
+  if (ask) ask.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var err = document.getElementById('a-err'), btn = document.getElementById('a-btn');
+    var show = function (m) { err.textContent = m; err.style.display = 'block'; };
+    err.style.display = 'none';
+    var first = val('a-first'), last = val('a-last'), email = val('a-email'), msg = val('a-msg'), topic = label('a-topic'), tk = val('a-topic');
+    if (!first || !last) { show('Add your first and last name.'); return; }
+    if (!okEmail(email)) { show('Add your email so we can answer you.'); return; }
+    if (!msg) { show('Type your question.'); return; }
+    if (document.getElementById('a-bot').value || ask.dataset.sending) return; ask.dataset.sending = '1';
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      await ppcSend(clean({ subject: 'Website question: ' + (SHORT[tk === 'other' ? 'other_q' : tk] || 'Question') + ', ' + first + ' ' + last,
+        topic: topic, question: msg, first_name: first, last_name: last, town: val('a-town'), email: email }));
+      ask.style.display = 'none';
+      document.getElementById('a-sent').style.display = 'block';
+      document.getElementById('a-sent-title').focus();
+    } catch (x) { delete ask.dataset.sending; show(PPC_FAIL); btn.disabled = false; btn.textContent = 'Send question'; }
   });
 })();
 
@@ -355,7 +406,7 @@ function statsHTML(rows, empty) {
   }).join('');
 }
 
-/* ---------- custom build quiz (v6.4.0: simple, email us what we need; v7.7.0: music and audio) ---------- */
+/* ---------- custom build planner (v2.0.0: 3 steps, typed total budget with a live split, quick picks, town; cleaner email) ---------- */
 (function () {
   var form = document.getElementById('quiz');
   if (!form) return;
@@ -363,91 +414,91 @@ function statsHTML(rows, empty) {
   var back = document.getElementById('q-back'), next = document.getElementById('q-next'), stepLbl = document.getElementById('q-step');
   var pads = form.querySelectorAll('.qpads li');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var A = { uses: [], rec: [], proj: [], iface: '', prio: [], size: [], color: [], light: [], look: [], budget: [], win: [], reach: [], apps: '', have: '', notes: '', name: '', phone: '', email: '', bizname: '' };
+  var A = { uses: [], apps: '', gear: '', budget: '', win: [], periph: [], store: [], xfer: [], size: [], usbc: [], looks: [], more: '', reach: [], first: '', last: '', name: '', bizname: '', town: '', phone: '', email: '' };
   var USES = [['Gaming','game','Smooth, fast gameplay on your screen'],['Streaming','stream','Gaming plus a live stream, recording or podcast'],['Photo or video editing','video','Premiere, Resolve, Lightroom, Photoshop'],['Music and audio','music','Cubase, FL Studio, Ableton, Pro Tools'],['3D, CAD or engineering','cube','Blender, SolidWorks, AutoCAD, Fusion'],['AI on your own PC','ai','Run AI chatbots and image tools on your PC, not online'],['Office or school','school','Browsing, Office, school work, email']];
-  var PRIO = ['Runs coolest','Looks come first','No preference'];
-  var SIZE = ['Full size','Compact','No preference'];
-  var COLOR = [['Black','#111'],['White','#f2f2f2'],['Gray','#8a8d93'],['Pink','#f4a7c3'],['Blue','#3d7bf0'],['Green','#3fae6a'],['Red','#d93a3a'],['Purple','#8b5cf6'],['Other',''],['No preference','']];
-  var LIGHT = ['No lights','One color','Multicolor (RGB)','No preference'];
-  var LOOK = ['Front USB-C','Wi-Fi and Bluetooth','Lots of storage','Room to upgrade later'];
-  var WIN = ['Windows 11, no license (add one later)','Windows 11 Home license (+$140)','Windows 11 Pro license (+$175)','I have my own license','Not sure'];
-  var SINGLE = { prio: 1, size: 1, win: 1, rec: 1 };
-  var REC = ['Record vocals or instruments','Mostly software instruments','Both'];
-  var PROJ = ['Small and simple','Lots of tracks and plugins','Big sample libraries (orchestral, pianos, drums)','Not sure'];
-  function music() { return isSel('uses', 'Music and audio'); }
-  function musicText() { return [A.rec[0], A.proj.length ? 'Projects: ' + list(A.proj).toLowerCase() : '', A.iface ? 'Audio interface: ' + A.iface : ''].filter(Boolean).join('. '); }
-  var BUD = ['Under $800','$800 to $1,200','$1,200 to $1,800','$1,800 to $2,500','$2,500 or more','Not sure'];
+  var WIN = [['No license (add one later)', 0], ['Home license (+$140)', 140], ['Pro license (+$175)', 175], ['I have my own', 0]];
+  var PICKS = [
+    ['periph', 'Monitor, keyboard and mouse', ['I have them', 'I need them']],
+    ['store', 'Storage', ['Under 1 TB', '1 to 2 TB', '2 to 4 TB', 'More than 4 TB']],
+    ['xfer', 'Move files from your old PC', ['Yes', 'No']],
+    ['size', 'Case size', ['Full size', 'Mid size', 'Compact']],
+    ['usbc', 'USB-C on the front', ['Want it', 'Don\'t care']],
+    ['looks', 'Looks', ['They matter', 'Don\'t care']]
+  ];
+  var LABOR = 175, FLOOR = 1000;
   var REACH = [['Text','chat'],['Phone call','phone'],['Email','mail']];
-  var step = 0, N = 5;
+  var step = 0, N = 3;
+  try { var pu = new URLSearchParams(location.search).get('use'); USES.forEach(function (u) { if (u[1] === pu) A.uses = [u[0]]; }); } catch (x) {}
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ico(n) { return '<span class="ico-tile"><svg class="ico" aria-hidden="true"><use href="#i-' + n + '"/></svg></span>'; }
   function isSel(name, val) { return A[name].indexOf(val) >= 0; }
-  function full() { return false; }
-  function card(name, val, title, hint, icon, extra) {
-    var sel = isSel(name, val), f = full(name, sel);
-    return '<label class="qcard' + (sel ? ' sel' : '') + (f ? ' is-full' : '') + '"' + (f ? ' aria-disabled="true"' : '') + '><input type="checkbox" name="' + name + '" value="' + esc(val) + '"' + (sel ? ' checked' : '') + ' />' + (extra || (icon ? ico(icon) : '')) + '<span class="qc-t">' + esc(title) + '</span>' + (hint ? '<span class="qc-h">' + esc(hint) + '</span>' : '') + '</label>';
+  function card(name, val, title, hint, icon) {
+    var sel = isSel(name, val);
+    return '<label class="qcard' + (sel ? ' sel' : '') + '"><input type="checkbox" name="' + name + '" value="' + esc(val) + '"' + (sel ? ' checked' : '') + ' />' + (icon ? ico(icon) : '') + '<span class="qc-t">' + esc(title) + '</span>' + (hint ? '<span class="qc-h">' + esc(hint) + '</span>' : '') + '</label>';
   }
   function chips(name, opts, lbl) {
-    return '<div class="qchips" role="group"' + (lbl ? ' aria-label="' + esc(lbl) + '"' : '') + '>' + opts.map(function (o) { var v = Array.isArray(o) ? o[0] : o, sw = Array.isArray(o) && o[1] ? '<i class="sw" style="background:' + o[1] + '"></i>' : '', s = isSel(name, v), f = full(name, s); return '<label class="' + (s ? 'sel' : '') + (f ? ' is-full' : '') + '"><input type="checkbox" name="' + name + '" value="' + esc(v) + '"' + (s ? ' checked' : '') + ' />' + sw + '<span>' + esc(v) + '</span></label>'; }).join('') + '</div>';
+    return '<div class="qchips" role="group" aria-label="' + esc(lbl) + '">' + opts.map(function (v) { var s = isSel(name, v); return '<label class="' + (s ? 'sel' : '') + '"><input type="checkbox" name="' + name + '" value="' + esc(v) + '"' + (s ? ' checked' : '') + ' /><span>' + esc(v) + '</span></label>'; }).join('') + '</div>';
   }
-  function pickNote() { return '<p class="qp">Pick any.</p>'; }
   function list(a) { return a.join(', '); }
+  function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function budgetNum() { var n = parseInt(String(A.budget).replace(/[^\d]/g, ''), 10); return isNaN(n) ? 0 : n; }
+  function winCost() { var w = WIN.filter(function (x) { return x[0] === A.win[0]; })[0]; return w ? w[1] : 0; }
+
+  /* live budget split: labor, Windows, and what's left for parts and tax */
+  function split() {
+    var box = document.getElementById('q-split'); if (!box) return;
+    var t = budgetNum(), w = winCost(), parts = Math.max(t - LABOR - w, 0), sum = Math.max(t, LABOR + w, 1);
+    box.querySelector('.s-labor').style.width = (LABOR / sum * 100) + '%';
+    box.querySelector('.s-win').style.width = (w / sum * 100) + '%';
+    box.querySelector('.s-parts').style.width = (parts / sum * 100) + '%';
+    box.querySelector('.k-win').style.display = w ? '' : 'none';
+    box.querySelector('.k-win b').textContent = money(w);
+    box.querySelector('.k-parts b').textContent = t ? money(parts) : '$0';
+    var note = box.querySelector('.qnote');
+    box.classList.toggle('is-empty', !t);
+    box.classList.toggle('is-low', t > 0 && t < FLOOR);
+    note.textContent = !t ? 'Type a number to see where it goes.' : t < FLOOR
+      ? 'Heads up: new builds usually start around ' + money(FLOOR) + ' with everything included. We\'ll still send the lowest-cost build that runs your programs well, next to the one we recommend.'
+      : 'Your build sheet shows two options: the one we recommend for your programs, and the lowest-cost one that still runs them well.';
+  }
 
   var screens = [
     function () {
-      return '<h2 class="qh" id="qh-uses">What\'s this PC for?</h2>' + pickNote() + '<div class="qcards uses" role="group" aria-labelledby="qh-uses">' + USES.map(function (u) { return card('uses', u[0], u[0], u[2], u[1]); }).join('') + '</div>';
+      return '<h2 class="qh" id="qh-uses">What will this PC run?</h2><p class="qp">Pick any that fit, then list your programs and games.</p><div class="qcards uses" role="group" aria-labelledby="qh-uses">' + USES.map(function (u) { return card('uses', u[0], u[0], u[2], u[1]); }).join('') + '</div>' +
+        '<div class="field" style="margin-top:20px"><label for="q-apps">Programs and games</label><textarea id="q-apps" rows="3" placeholder="For example: Cubase, Photoshop, QuickBooks, Microsoft Teams, Fortnite">' + esc(A.apps) + '</textarea></div>' +
+        '<div class="field"><label for="q-gear">What will you plug into it? <small>(optional)</small></label><input id="q-gear" value="' + esc(A.gear) + '" placeholder="For example: two monitors, an audio interface and mic, a printer, a VR headset" /></div>';
     },
     function () {
-      return '<h2 class="qh">What programs and games will it run?</h2><p class="qp">List what you use most. Work programs count too.</p>' +
-        '<div class="field"><label for="q-apps">Programs and games</label><textarea id="q-apps" rows="5" placeholder="For example: Photoshop, Premiere Pro, QuickBooks, Microsoft Teams, Excel, Fortnite">' + esc(A.apps) + '</textarea></div>' +
-        (music() ? '<div class="qmusic"><h3 class="qsub">Your music setup <small>(optional)</small></h3>' +
-          '<h3 class="qsub">How do you make music?</h3>' + chips('rec', REC, 'How do you make music') +
-          '<h3 class="qsub">How big are your projects? <small>(pick any)</small></h3>' + chips('proj', PROJ, 'Project size') +
-          '<div class="field" style="margin-top:20px"><label for="q-iface">Audio interface <small>(brand and model, if you have one)</small></label><input id="q-iface" value="' + esc(A.iface) + '" placeholder="For example: Focusrite Scarlett 2i2, UA Apollo Twin, or none yet" /></div>' +
-          '<p class="fine">Recording in the same room as the PC? We\'ll pick quiet parts.</p></div>' : '');
+      return '<h2 class="qh">Budget and setup</h2>' +
+        '<div class="field qbudget"><label for="q-budget">Your total budget</label><p class="qp">Everything included: parts, our $175 labor, Windows and tax.</p><div class="qmoney"><span aria-hidden="true">$</span><input id="q-budget" inputmode="numeric" autocomplete="off" placeholder="1,200" value="' + esc(A.budget) + '" /></div></div>' +
+        '<div class="qsplit is-empty" id="q-split" aria-live="polite"><div class="qbar" aria-hidden="true"><i class="s-labor"></i><i class="s-win"></i><i class="s-parts"></i></div>' +
+        '<ul class="qkey"><li class="k-labor"><i></i>Labor <b>$175</b></li><li class="k-win"><i></i>Windows <b></b></li><li class="k-parts"><i></i>Parts and tax <b></b></li></ul><p class="qnote"></p></div>' +
+        '<h3 class="qsub">Windows 11 license</h3><p class="qp">Without one, Windows shows an &quot;Activate Windows&quot; watermark and locks settings like the wallpaper.</p>' + chips('win', WIN.map(function (x) { return x[0]; }), 'Windows 11 license') +
+        '<h3 class="qsub">Quick picks <small>(tap any that matter)</small></h3><div class="qrows">' +
+        PICKS.map(function (p) { return '<div class="qrow"><span class="qrow-l">' + p[1] + '</span>' + chips(p[0], p[2], p[1]) + '</div>'; }).join('') + '</div>';
     },
     function () {
-      return '<h2 class="qh">Look and features</h2><p class="qp">All optional.</p>' +
-        '<h3 class="qsub" style="margin-top:6px">Cooling or looks?</h3>' + chips('prio', PRIO, 'Cooling or looks') +
-        '<h3 class="qsub">Case size</h3>' + chips('size', SIZE, 'Case size') +
-        '<h3 class="qsub">Color <small>(pick any)</small></h3>' + chips('color', COLOR, 'Color') +
-        '<h3 class="qsub">Lighting</h3>' + chips('light', LIGHT, 'Lighting') +
-        '<h3 class="qsub">Extras <small>(pick any)</small></h3>' + chips('look', LOOK, 'Extras') +
-        '<div class="field" style="margin-top:20px"><label for="q-have">What are you using now? <small>(optional)</small></label><input id="q-have" value="' + esc(A.have) + '" placeholder="For example: a 6-year-old Dell, or a graphics card or drive you want to reuse" /></div>';
-    },
-    function () {
-      return '<h2 class="qh">What\'s your parts budget?</h2><p class="qp">Parts only. Labor is listed separately on your build sheet. Pick any that fit.</p>' + chips('budget', BUD, 'Parts budget') +
-        '<h3 class="qsub">Windows 11</h3><p class="qp">Every build comes with Windows 11 installed. Until a license is added, it shows an &quot;Activate Windows&quot; watermark and locks settings like the wallpaper and colors. Our licenses are genuine Microsoft licenses made for one PC (called OEM). We activate yours and email you the key.</p>' + chips('win', WIN, 'Windows 11') +
-        '<div class="field" style="margin-top:20px"><label for="q-notes">Anything else? <small>(optional)</small></label><textarea id="q-notes" placeholder="A deadline, a case you like, how many years you want it to last">' + esc(A.notes) + '</textarea></div>';
-    },
-    function () {
-      var rows = [['Use', list(A.uses), 0], ['Programs and games', A.apps, 1], ['Look and features', lookText() || 'No preference', 2], ['Parts budget', list(A.budget), 3]];
-      if (music() && musicText()) rows.splice(2, 0, ['Music setup', musicText(), 1]);
-      if (A.win.length) rows.push(['Windows 11', A.win[0], 3]);
-      if (A.have) rows.push(['Using now', A.have, 2]);
-      return '<h2 class="qh">Here\'s what you told us</h2><dl class="brief">' + rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1] || '–') + '</dd><button type="button" class="link qedit" data-go="' + r[2] + '">Edit</button></div>'; }).join('') + '</dl>' +
-        '<h3 class="qsub">Where should we send your build sheet?</h3>' +
-        '<div class="row"><div class="field"><label for="q-name">Name</label><input id="q-name" autocomplete="name" value="' + esc(A.name) + '" /></div><div class="field"><label for="q-bizname">Business name <small>(only if it\'s for a business)</small></label><input id="q-bizname" autocomplete="organization" value="' + esc(A.bizname) + '" /></div></div>' +
+      return '<h2 class="qh">Where should we send your build sheet?</h2>' +
+        '<div class="row"><div class="field"><label for="q-first">First name</label><input id="q-first" autocomplete="given-name" value="' + esc(A.first) + '" /></div><div class="field"><label for="q-last">Last name</label><input id="q-last" autocomplete="family-name" value="' + esc(A.last) + '" /></div></div>' +
+        '<div class="row"><div class="field"><label for="q-town">Town <small>(sets delivery)</small></label><input id="q-town" autocomplete="address-level2" placeholder="For example: Greenfield" value="' + esc(A.town) + '" /></div></div>' +
         '<div class="row"><div class="field"><label for="q-phone">Phone</label><input id="q-phone" type="tel" autocomplete="tel" value="' + esc(A.phone) + '" /></div><div class="field"><label for="q-email">Email</label><input id="q-email" type="email" autocomplete="email" placeholder="you@example.com" value="' + esc(A.email) + '" /></div></div>' +
         '<h3 class="qsub">Best way to reach you <small>(pick any)</small></h3><div class="qcards three">' + REACH.map(function (r) { return card('reach', r[0], r[0], '', r[1]); }).join('') + '</div>' +
+        '<div class="field" style="margin-top:20px"><label for="q-more">Tell us more <small>(optional)</small></label><textarea id="q-more" rows="3" placeholder="The look you want, a deadline, parts you want to reuse, anything else">' + esc(A.more) + '</textarea></div>' +
+        '<div class="field"><label for="q-bizname">Business name <small>(only if it\'s for a business)</small></label><input id="q-bizname" autocomplete="organization" value="' + esc(A.bizname) + '" /></div>' +
         '<p class="fine">Free, no obligation.</p>';
     }
   ];
-  function lookText() {
-    var p = [].concat(A.prio, A.size.map(function (z) { return z === 'No preference' ? z : z.toLowerCase() + ' case'; }), A.color.map(function (c) { return c === 'Other' ? 'other color (see notes)' : c === 'No preference' ? c : c.toLowerCase(); }), A.light.map(function (l) { return l === 'No lights' ? 'no lights' : l === 'One color' ? 'one-color lighting' : l === 'Multicolor (RGB)' ? 'multicolor (RGB) lighting' : l; }), A.look);
-    p = p.filter(function (x) { return x && x !== 'No preference'; });
-    return p.length ? p.join(', ').replace(/^./, function (c) { return c.toUpperCase(); }) : '';
-  }
   function grab() {
-    ['apps', 'iface', 'have', 'notes', 'name', 'phone', 'email', 'bizname'].forEach(function (k) { var el = document.getElementById('q-' + k); if (el) A[k] = el.value.replace(/[<>]/g, '').trim(); });
+    ['apps', 'gear', 'budget', 'more', 'first', 'last', 'bizname', 'town', 'phone', 'email'].forEach(function (k) { var el = document.getElementById('q-' + k); if (el) A[k] = el.value.replace(/[<>]/g, '').trim(); });
+    A.name = (A.first + ' ' + A.last).trim();
   }
   function check() {
-    if (step === 0 && !A.uses.length) return 'Pick what this PC is for.';
-    if (step === 1 && !A.apps) return 'Type a few programs or games you use.';
-    if (step === 3 && !A.budget.length) return 'Choose a budget range, or "Not sure".';
-    if (step === 4) {
-      if (!A.name) return 'Add your name.';
+    if (step === 0 && !A.apps) return 'Type a few programs or games you use.';
+    if (step === 1 && budgetNum() < 1) return 'Type your total budget, like 1200.';
+    if (step === 2) {
+      if (!A.first || !A.last) return 'Add your first and last name.';
+      if (!A.town) return 'Add your town so we can work out delivery.';
       if (A.phone.replace(/\D/g, '').length < 10) return 'Enter a 10-digit phone number, including area code.';
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(A.email)) return 'Enter a valid email so we can send your build sheet.';
       if (!A.reach.length) return 'Pick at least one way to reach you.';
@@ -461,6 +512,7 @@ function statsHTML(rows, empty) {
     next.textContent = step === N - 1 ? 'Send my build request' : 'Next';
     stepLbl.textContent = 'Step ' + (step + 1) + ' of ' + N;
     pads.forEach(function (p, i) { p.className = i < step ? 'done' : (i === step ? 'now' : ''); });
+    split();
   }
   function go(to) {
     grab();
@@ -468,27 +520,26 @@ function statsHTML(rows, empty) {
     var d = to > step ? 1 : -1; step = to; show(d);
     var top = form.getBoundingClientRect().top; if (top < 0) form.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   }
-  function syncLimit(name) {
-    stage.querySelectorAll('input[name="' + name + '"]').forEach(function (i) { var l = i.parentNode, f = full(name, i.checked); l.classList.toggle('is-full', f); if (f) l.setAttribute('aria-disabled', 'true'); else l.removeAttribute('aria-disabled'); });
-  }
+  stage.addEventListener('input', function (e) {
+    if (e.target.id !== 'q-budget') return;
+    var raw = e.target.value.replace(/[^\d]/g, '').slice(0, 6);
+    e.target.value = raw ? Number(raw).toLocaleString('en-US') : '';
+    A.budget = e.target.value; err.style.display = 'none'; split();
+  });
   stage.addEventListener('change', function (e) {
     var t = e.target; if (t.type !== 'checkbox' || !A[t.name]) return;
-    var a = A[t.name], i = a.indexOf(t.value);
+    var a = A[t.name], i = a.indexOf(t.value), multi = t.name === 'uses' || t.name === 'reach';
     if (t.checked && i < 0) {
       a.push(t.value);
-      var ex = function (v) { return v === 'No preference' || v === 'Not sure'; };
-      stage.querySelectorAll('input[name="' + t.name + '"]').forEach(function (o) {
-        if (o !== t && o.checked && (SINGLE[t.name] || ex(t.value) || ex(o.value))) {
-          o.checked = false; o.parentNode.classList.remove('sel');
-          var k = a.indexOf(o.value); if (k >= 0) a.splice(k, 1);
-        }
+      if (!multi) stage.querySelectorAll('input[name="' + t.name + '"]').forEach(function (o) {
+        if (o !== t && o.checked) { o.checked = false; o.parentNode.classList.remove('sel'); var k = a.indexOf(o.value); if (k >= 0) a.splice(k, 1); }
       });
     }
     if (!t.checked && i >= 0) a.splice(i, 1);
     t.parentNode.classList.toggle('sel', t.checked);
-    syncLimit(t.name);
     err.style.display = 'none';
-  });  stage.addEventListener('click', function (e) { var b = e.target.closest('.qedit'); if (b) go(+b.dataset.go); });
+    if (t.name === 'win') split();
+  });
   document.addEventListener('click', function (e) {
     var u = e.target.closest('[data-use]'); if (!u) return;
     grab(); A.uses = u.getAttribute('data-use').split('|'); step = 0; show(0);
@@ -501,12 +552,21 @@ function statsHTML(rows, empty) {
     grab(); var m = check(); if (m) { err.textContent = m; err.style.display = 'block'; return; }
     if (document.getElementById('q-bot').value || form.dataset.sending) return; form.dataset.sending = '1';
     next.disabled = true; next.textContent = 'Sending…';
+    /* email order: the job first, contact details last; blank answers are left out */
+    var w = winCost(), t = budgetNum();
+    var caseBits = [A.size[0] ? A.size[0].toLowerCase() + ' case' : '', A.usbc[0] === 'Want it' ? 'front USB-C' : '', A.looks[0] ? 'looks ' + (A.looks[0] === 'They matter' ? 'matter' : 'don\'t matter') : ''].filter(Boolean).join(', ');
+    var p = { subject: 'Build request: ' + A.name + ', ' + A.town + ', ' + money(t),
+      programs_and_games: A.apps, uses: list(A.uses), plugs_into_it: A.gear,
+      total_budget: money(t) + ' all in (about ' + money(Math.max(t - LABOR - w, 0)) + ' for parts and tax)' + (t < FLOOR ? '. Under ' + money(FLOOR) + ': shown the heads-up' : ''),
+      windows_license: A.win[0], monitor_keyboard_and_mouse: A.periph[0], storage: A.store[0], move_files_from_old_pc: A.xfer[0],
+      case: caseBits ? caseBits.replace(/^./, function (c) { return c.toUpperCase(); }) : '', tell_us_more: A.more,
+      first_name: A.first, last_name: A.last, town: A.town, phone: A.phone, email: A.email, preferred_contact: list(A.reach), business_name: A.bizname };
+    Object.keys(p).forEach(function (k) { if (!p[k]) delete p[k]; });
     try {
-      await ppcSend(Object.assign({ subject: 'New custom build request from ' + A.name + (A.bizname ? ' (' + A.bizname + ')' : ''), name: A.name, phone: A.phone, email: A.email, preferred_contact: list(A.reach),
-        business_name: A.bizname || '(not a business)', uses: list(A.uses), programs_and_games: A.apps,
-        case_and_features: lookText() || 'No preference', parts_budget: list(A.budget), windows_license: A.win[0] || 'Not answered', parts_they_have: A.have || 'None', notes: A.notes || '(none)' }, music() ? { music_recording: A.rec[0] || 'Not answered', music_project_size: list(A.proj) || 'Not answered', audio_interface: A.iface || 'Not answered' } : {}));
+      await ppcSend(p);
       form.style.display = 'none';
       document.getElementById('q-sent').style.display = 'block';
+      var al = document.querySelector('#build .also'); if (al) al.style.display = 'none';
       document.getElementById('q-sent-title').focus();
     } catch (x) { delete form.dataset.sending; err.textContent = PPC_FAIL; err.style.display = 'block'; next.disabled = false; next.textContent = 'Send my build request'; }
   });
