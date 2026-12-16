@@ -3,7 +3,7 @@
 1 0 obj
 <<
 /Producer (pypdf)
-/Title (Precision PC Service Agreement v1\0567\0561)
+/Title (Precision PC Service Agreement v1\0567\0562)
 /Author (Precision PC)
 >>
 endobj
@@ -1304,7 +1304,7 @@ T*
 ET
 BT
 1 0 0 1 419.517 19.7 Tm
-(Service Agreement \046 Work Order v1\0567\0561  \174  Page 1 of 2) Tj
+(Service Agreement \046 Work Order v1\0567\0562  \174  Page 1 of 2) Tj
 T*
 ET
 0.35 0.35 0.35 rg
@@ -1636,7 +1636,7 @@ endobj
 endobj
 24 0 obj
 <<
-/Length 15188
+/Length 15327
 >>
 stream
 q
@@ -2048,137 +2048,142 @@ BT
 T*
 ET
 q
-1 0 0 1 34 170.5 cm
+1 0 0 1 34 161.1 cm
 q
 BT
-1 0 0 1 0 189.8 Tm
-0.324581 Tw
+1 0 0 1 0 199.2 Tm
+0.010913 Tw
 9.4 TL
 /F2-0 7.6 Tf
 0 0 0 rg
 (Payment\056) Tj
 /F1-2 7.6 Tf
-( Precision PC accepts cash or Tap to Pay\056 Parts that total more than \044150 for a job are paid by cash or by a bank transfer the customer sends from a) Tj
+( Precision PC accepts cash or Tap to Pay\056 Parts that total \044150 or less for a job may also be paid by card or bank transfer on a Stripe invoice\056 Parts that) Tj
 T*
 0 Tw
-0.5779 Tw
-(Stripe invoice\054 and are ordered once five full business days have passed after the day a transfer arrives \050Monday to Friday\054 except federal and Massachusetts) Tj
+0.201255 Tw
+(total more than \044150 are paid by cash or by a bank transfer the customer sends from that invoice\056 Parts paid by transfer are ordered once five full business days) Tj
 T*
 0 Tw
-0.260483 Tw
-(holidays\051\056 The service call is paid at the visit\056 Set\055price jobs are paid at pickup or return\054 as the customer chooses\073 other repairs are paid when the work is done\056) Tj
+0.154519 Tw
+(have passed after the day it arrives \050Monday to Friday\054 except federal and Massachusetts holidays\051\056 The service call is paid at the visit\056 Set\055price jobs are paid at) Tj
 T*
 0 Tw
-0.367317 Tw
-(Devices are released once the amount due is paid\056 Payment plans are not offered\056 ) Tj
+0.278933 Tw
+(pickup or return\054 as the customer chooses\073 other repairs are paid when the work is done\056 Devices are released once the amount due is paid\056 Payment plans are) Tj
+T*
+0 Tw
+0.261233 Tw
+(not offered\056 ) Tj
 /F2-0 7.6 Tf
 (Payment authorization\056) Tj
 /F1-2 7.6 Tf
-( The customer confirms they are allowed to use the) Tj
+( The customer confirms they are allowed to use the payment method and approves the total on the invoice\073 nothing more is) Tj
 T*
 0 Tw
-0.064128 Tw
-(payment method and approves the total on the invoice\073 nothing more is charged without a new approval\056 ) Tj
+0.047408 Tw
+(charged without a new approval\056 ) Tj
 /F2-0 7.6 Tf
 (Reversed payments\056) Tj
 /F1-2 7.6 Tf
-( If a payment for approved work or) Tj
+( If a payment for approved work or parts is reversed\054 returned or disputed\054 that alone does not cancel what) Tj
 T*
 0 Tw
-0.404193 Tw
-(parts is reversed\054 returned or disputed\054 that alone does not cancel what the customer owes\056 Any amount still legally owed is due within 7 days of written notice\054) Tj
+0.617486 Tw
+(the customer owes\056 Any amount still legally owed is due within 7 days of written notice\054 and Precision PC may use any lawful way to collect it\054 including small) Tj
 T*
 0 Tw
-0.1946 Tw
-(and Precision PC may use any lawful way to collect it\054 including small claims court\056 ) Tj
+0.259434 Tw
+(claims court\056 ) Tj
 /F2-0 7.6 Tf
 (Service call\056) Tj
 /F1-2 7.6 Tf
-( The \04435 service call covers the trip\054 on\055site diagnosis and up to) Tj
+( The \04435 service call covers the trip\054 on\055site diagnosis and up to 30 minutes of work\054 and is owed even if the problem cannot be fixed\056) Tj
 T*
 0 Tw
-0.196024 Tw
-(30 minutes of work\054 and is owed even if the problem cannot be fixed\056 Longer work without a set price\054 on site or at the workbench\054 is billed on top of it at \04435 per) Tj
+0.420061 Tw
+(Longer work without a set price\054 on site or at the workbench\054 is billed on top of it at \04435 per half hour\054 as approved\056 A later visit for more work\054 a new unrelated) Tj
 T*
 0 Tw
-0.903029 Tw
-(half hour\054 as approved\056 A later visit for more work\054 a new unrelated problem or an extra trip is another service call\056 Returning a device\054 and any trip needed) Tj
-T*
-0 Tw
-0.476252 Tw
-(because of Precision PC\047s mistake\054 is free\056 ) Tj
+-0.008741 Tw
+(problem or an extra trip is another service call\056 Returning a device\054 and any trip needed because of Precision PC\047s mistake\054 is free\056 ) Tj
 /F2-0 7.6 Tf
 (Set prices) Tj
 /F1-2 7.6 Tf
-( include one service call\054 pickup and return\073 the service call that led to the job comes off\056 When set\055price) Tj
+( include one service) Tj
 T*
 0 Tw
-0.064465 Tw
-(jobs share a trip\054 at least \04435 comes off each one after the first\056 If the job cannot be completed\054 only the service call and any advanced diagnosis owed are due\056 If) Tj
+0.578063 Tw
+(call\054 pickup and return\073 the service call that led to the job comes off\056 When set\055price jobs share a trip\054 at least \04435 comes off each one after the first\056 If the job) Tj
 T*
 0 Tw
--0.099629 Tw
-(the customer cancels after pickup\054 approved work already done is also due at \04435 per half hour\054 never more than that job\047s set price in all\056 ) Tj
+0.351408 Tw
+(cannot be completed\054 only the service call and any advanced diagnosis owed are due\056 If the customer cancels after pickup\054 approved work already done is also) Tj
+T*
+0 Tw
+0.354828 Tw
+(due at \04435 per half hour\054 never more than that job\047s set price in all\056 ) Tj
 /F2-0 7.6 Tf
-(Advanced diagnosis is) Tj
-T*
-0 Tw
-0.841752 Tw
-(\04465) Tj
+(Advanced diagnosis is \04465) Tj
 /F1-2 7.6 Tf
-( for each separate problem\054 never twice for the same fault\054 and covers up to one hour\056 Each is owed only if the customer approved it and it gives useful) Tj
+( for each separate problem\054 never twice for the same fault\054 and) Tj
 T*
 0 Tw
--0.098077 Tw
-(findings in writing \050the cause\054 or a specific next step\051\054 and is added to any repair\056 Approved testing past the first hour is \04435 per half hour\054 owed on the same terms\056) Tj
+0.0501 Tw
+(covers up to one hour\056 Each is owed only if the customer approved it and it gives useful findings in writing \050the cause\054 or a specific next step\051\054 and is added to any) Tj
 T*
 0 Tw
-0.65992 Tw
+0.116838 Tw
+(repair\056 Approved testing past the first hour is \04435 per half hour\054 owed on the same terms\056 ) Tj
 /F2-0 7.6 Tf
 (No fix\054 no repair fee\072) Tj
 /F1-2 7.6 Tf
-( there is no repair charge for a problem that is not fixed\073 if only some are fixed\054 only those are charged\056 The service call\054 any advanced) Tj
+( there is no repair charge for a problem that is not) Tj
 T*
 0 Tw
--0.050119 Tw
-(diagnosis owed and any part the customer keeps still apply\073 other labor paid for that repair is refunded\056 ) Tj
+0.153674 Tw
+(fixed\073 if only some are fixed\054 only those are charged\056 The service call\054 any advanced diagnosis owed and any part the customer keeps still apply\073 other labor paid) Tj
+T*
+0 Tw
+-0.002372 Tw
+(for that repair is refunded\056 ) Tj
 /F2-0 7.6 Tf
 (Repair parts) Tj
 /F1-2 7.6 Tf
-( are charged at cost and paid before ordering\056) Tj
+( are charged at cost and paid before ordering\056 Precision PC covers the cost of a part it ordered by mistake\056 If the customer) Tj
 T*
 0 Tw
-1.107143 Tw
-(Precision PC covers the cost of a part it ordered by mistake\056 If the customer cancels after ordering\054 they keep the part or get the store\047s refund\054 less fees\056) Tj
+0.004645 Tw
+(cancels after ordering\054 they keep the part or get the store\047s refund\054 less fees\056 Approved labor to fit a part the customer supplied is owed even if that part is faulty or) Tj
 T*
 0 Tw
-0.294107 Tw
-(Approved labor to fit a part the customer supplied is owed even if that part is faulty or wrong\054 unless Precision PC confirmed in writing that it would fit\056 ) Tj
+0.296385 Tw
+(wrong\054 unless Precision PC confirmed in writing that it would fit\056 ) Tj
 /F2-0 7.6 Tf
-(Area and) Tj
-T*
-0 Tw
-0.063708 Tw
-(visits\056) Tj
+(Area and visits\056) Tj
 /F1-2 7.6 Tf
-( These prices cover Franklin County\054 MA\073 any travel cost outside it is agreed in writing first\056 Cancelling an appointment before arrival is free\056 If the customer) Tj
+( These prices cover Franklin County\054 MA\073 any travel cost outside it is agreed in) Tj
 T*
 0 Tw
--0.045614 Tw
-(did not cancel and no one is present after 15 minutes \050counted from the appointment\054 or from arrival if Precision PC is late\051\054 the service call may be charged\056 ) Tj
+0.045877 Tw
+(writing first\056 Cancelling an appointment before arrival is free\056 If the customer did not cancel and no one is present after 15 minutes \050counted from the appointment\054) Tj
+T*
+0 Tw
+-0.054929 Tw
+(or from arrival if Precision PC is late\051\054 the service call may be charged\056 ) Tj
 /F2-0 7.6 Tf
-(Each) Tj
+(Each invoice) Tj
+/F1-2 7.6 Tf
+( lists the work\054 each part \050new\054 used or rebuilt\051 with its cost\054 the labor hours or) Tj
 T*
 0 Tw
-(invoice) Tj
-/F1-2 7.6 Tf
-( lists the work\054 each part \050new\054 used or rebuilt\051 with its cost\054 the labor hours or set price\054 and the technician\056) Tj
+(set price\054 and the technician\056) Tj
 T*
 ET
 Q
 Q
 q
-1 0 0 1 34 142.3 cm
+1 0 0 1 34 132.9 cm
 q
 BT
 1 0 0 1 0 20.6 Tm
@@ -2206,12 +2211,12 @@ BT
 11.16 TL
 ET
 BT
-1 0 0 1 34 130.5 Tm
+1 0 0 1 34 121.1 Tm
 (7\056 Return \046 Abandoned Devices) Tj
 T*
 ET
 q
-1 0 0 1 34 81.3 cm
+1 0 0 1 34 71.9 cm
 q
 0 0 0 rg
 BT
@@ -2245,12 +2250,12 @@ BT
 11.16 TL
 ET
 BT
-1 0 0 1 34 69.5 Tm
+1 0 0 1 34 60.1 Tm
 (8\056 General) Tj
 T*
 ET
 q
-1 0 0 1 34 48.5 cm
+1 0 0 1 34 39.1 cm
 q
 0 0 0 rg
 BT
@@ -2278,7 +2283,7 @@ T*
 ET
 BT
 1 0 0 1 419.517 19.7 Tm
-(Service Agreement \046 Work Order v1\0567\0561  \174  Page 2 of 2) Tj
+(Service Agreement \046 Work Order v1\0567\0562  \174  Page 2 of 2) Tj
 T*
 ET
 Q
@@ -2330,8 +2335,8 @@ xref
 0000048219 00000 n 
 0000053116 00000 n 
 0000053502 00000 n 
-0000068744 00000 n 
-0000068852 00000 n 
+0000068883 00000 n 
+0000068991 00000 n 
 trailer
 <<
 /Size 27
@@ -2339,5 +2344,5 @@ trailer
 /Info 1 0 R
 >>
 startxref
-68965
+69104
 %%EOF
