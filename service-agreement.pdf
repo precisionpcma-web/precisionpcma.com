@@ -3,7 +3,7 @@
 1 0 obj
 <<
 /Producer (pypdf)
-/Title (Precision PC Service Agreement v1\0566\0560)
+/Title (Precision PC Service Agreement v1\0566\0561)
 /Author (Precision PC)
 >>
 endobj
@@ -1304,7 +1304,7 @@ T*
 ET
 BT
 1 0 0 1 419.517 19.7 Tm
-(Service Agreement \046 Work Order v1\0566\0560  \174  Page 1 of 2) Tj
+(Service Agreement \046 Work Order v1\0566\0561  \174  Page 1 of 2) Tj
 T*
 ET
 0.35 0.35 0.35 rg
@@ -1636,7 +1636,7 @@ endobj
 endobj
 24 0 obj
 <<
-/Length 14242
+/Length 14335
 >>
 stream
 q
@@ -2117,47 +2117,47 @@ T*
 ( and covers up to one hour\056 It is owed only if the customer approved it and it gives useful findings in writing \050a cause) Tj
 T*
 0 Tw
-0.242942 Tw
-(found\054 causes ruled out\054 or a clear next step\051\054 and is added to any repair\056 ) Tj
+-0.082187 Tw
+(found\054 causes ruled out\054 or a clear next step\051\054 and is added to any repair\056 Approved testing past the first hour is \04435 per half hour\054 owed on the same terms\056 ) Tj
 /F2-0 7.6 Tf
-(No fix\054 no repair fee\072) Tj
-/F1-2 7.6 Tf
-( there is no repair charge if the reported problem is not resolved\056) Tj
+(No fix\054) Tj
 T*
 0 Tw
-0.143508 Tw
-(The service call\054 any advanced diagnosis owed and any part the customer keeps still apply\073 other labor paid for that repair is refunded\056 ) Tj
+0.216726 Tw
+(no repair fee\072) Tj
+/F1-2 7.6 Tf
+( there is no repair charge if the reported problem is not resolved\056 The service call\054 any advanced diagnosis owed and any part the customer keeps) Tj
+T*
+0 Tw
+-0.045107 Tw
+(still apply\073 other labor paid for that repair is refunded\056 ) Tj
 /F2-0 7.6 Tf
 (Repair parts) Tj
 /F1-2 7.6 Tf
-( are charged) Tj
+( are charged at cost and paid before ordering\073 a part over \044150 is paid by cash or bank transfer\056) Tj
 T*
 0 Tw
-0.351794 Tw
-(at cost and paid before ordering\073 a part over \044150 is paid by cash or bank transfer\056 Precision PC covers the cost of a part it ordered by mistake\056 If the customer) Tj
-T*
-0 Tw
--0.054029 Tw
-(cancels after ordering\054 they keep the part or get the store\047s refund\054 less fees\056 ) Tj
+0.413531 Tw
+(Precision PC covers the cost of a part it ordered by mistake\056 If the customer cancels after ordering\054 they keep the part or get the store\047s refund\054 less fees\056 ) Tj
 /F2-0 7.6 Tf
-(Area and visits\056) Tj
+(Area) Tj
+T*
+0 Tw
+0.745954 Tw
+(and visits\056) Tj
 /F1-2 7.6 Tf
-( These prices cover Franklin County\054 MA\073 any travel cost outside it is) Tj
+( These prices cover Franklin County\054 MA\073 any travel cost outside it is agreed in writing first\056 Cancelling an appointment before arrival is free\056 If the) Tj
 T*
 0 Tw
-0.497926 Tw
-(agreed in writing first\056 Cancelling an appointment before arrival is free\056 If the customer did not cancel and no one is present after 15 minutes \050counted from the) Tj
+0.616943 Tw
+(customer did not cancel and no one is present after 15 minutes \050counted from the appointment\054 or from arrival if Precision PC is late\051\054 the service call may be) Tj
 T*
 0 Tw
-0.042966 Tw
-(appointment\054 or from arrival if Precision PC is late\051\054 the service call may be charged\056 ) Tj
+(charged\056 ) Tj
 /F2-0 7.6 Tf
 (Each invoice) Tj
 /F1-2 7.6 Tf
-( lists the work\054 each part \050new\054 used or rebuilt\051 with its cost\054 the) Tj
-T*
-0 Tw
-(labor hours or set price\054 and the technician\056) Tj
+( lists the work\054 each part \050new\054 used or rebuilt\051 with its cost\054 the labor hours or set price\054 and the technician\056) Tj
 T*
 ET
 Q
@@ -2263,7 +2263,7 @@ T*
 ET
 BT
 1 0 0 1 419.517 19.7 Tm
-(Service Agreement \046 Work Order v1\0566\0560  \174  Page 2 of 2) Tj
+(Service Agreement \046 Work Order v1\0566\0561  \174  Page 2 of 2) Tj
 T*
 ET
 Q
@@ -2315,8 +2315,8 @@ xref
 0000048219 00000 n 
 0000053116 00000 n 
 0000053502 00000 n 
-0000067798 00000 n 
-0000067906 00000 n 
+0000067891 00000 n 
+0000067999 00000 n 
 trailer
 <<
 /Size 27
@@ -2324,5 +2324,5 @@ trailer
 /Info 1 0 R
 >>
 startxref
-68019
+68112
 %%EOF
