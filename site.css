@@ -998,7 +998,7 @@ body{background:radial-gradient(900px 700px at -10% 40%,rgba(90,110,150,.08),tra
 @media (max-width:640px){.bp{padding:22px 20px}.bp .checklist{grid-template-columns:1fr}.bp-amt{font-size:2.1rem}}
 
 /* ---------- request page (v1.2.0) ---------- */
-.req-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:32px}
+.req-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:32px;max-width:760px}
 .rt{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center;text-align:left;padding:16px 18px;border:1px solid var(--line-strong);border-radius:14px;background:var(--surface);color:var(--text-2);font:400 14px/1.35 var(--body);cursor:pointer;transition:border-color .18s,background .18s}
 .rt .ico-tile{grid-row:1 / span 2}
 .rt b{font:600 16px var(--body);color:var(--text)}
@@ -1013,8 +1013,8 @@ body{background:radial-gradient(900px 700px at -10% 40%,rgba(90,110,150,.08),tra
 .flabel{display:block;font-size:14px;font-weight:500;color:var(--text);margin-bottom:8px}
 .flabel small{font-size:13px;font-weight:400;color:var(--text-3)}
 .qchips label:has(input:checked){border-color:var(--orange);background:linear-gradient(rgba(255,88,24,.12),rgba(255,88,24,.12)),var(--surface-2)}
-#build .flow{margin-bottom:24px}
-#build .also{text-align:center;margin-top:18px}
+#plan .flow{margin-bottom:24px}
+#plan .also{text-align:center;margin-top:18px}
 @media (max-width:760px){.req-tabs{grid-template-columns:1fr;gap:8px}.rt{padding:12px 14px}.rt span:not(.ico-tile){display:none}.rt{grid-template-rows:auto}}
 
 /* home: three ways in */
@@ -1049,3 +1049,270 @@ body{background:radial-gradient(900px 700px at -10% 40%,rgba(90,110,150,.08),tra
 @media (max-width:760px){.rt{display:flex;align-items:center;gap:14px}.rt b{font-size:15px}}
 
 [data-tabs],.rpanel{scroll-margin-top:calc(var(--hh,72px) + 12px)}
+
+/* ---------- Custom PCs planner: flare (v2.0.1) ---------- */
+/* steps: a lit route with big numerals, no boxes or icons */
+#plan .flow{border:0;background:none;border-radius:0;overflow:visible;gap:24px;margin-bottom:40px;position:relative}
+#plan .flow::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:linear-gradient(90deg,var(--orange),rgba(255,88,24,.35) 40%,var(--line-strong) 75%,transparent)}
+#plan .flow li{border:0!important;padding:0;counter-increment:f}
+#plan .flow li::before{content:counter(f,decimal-leading-zero);position:relative;display:inline-block;left:auto;top:auto;width:auto;height:auto;border:0;border-radius:0;padding:0 14px 0 0;margin-bottom:14px;background:var(--bg);font:800 44px/1 var(--head);letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1.5px rgba(255,88,24,.75);text-shadow:none}
+#plan .flow li:first-child::before{color:var(--orange);-webkit-text-stroke:0;text-shadow:0 0 24px rgba(255,88,24,.55)}
+#plan .flow b{font-size:16px}
+#plan .flow span{font-size:14px;margin-top:4px}
+@media (max-width:900px){#plan .flow{grid-template-columns:1fr 1fr;row-gap:28px}#plan .flow::before{display:none}}
+@media (max-width:640px){#plan .flow{grid-template-columns:1fr 1fr;gap:20px 16px}#plan .flow li::before{font-size:34px;margin-bottom:8px}}
+
+/* the planner card: glowing edge, warm light in the corner */
+#plan .quiz{position:relative;padding:32px 32px 26px;border-color:transparent;background:radial-gradient(120% 70% at 0% 0%,rgba(255,88,24,.12),transparent 55%),var(--surface);box-shadow:0 30px 80px -30px rgba(255,88,24,.35),0 0 0 1px rgba(255,88,24,.35)}
+#plan .quiz::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(135deg,var(--orange),rgba(255,88,24,.1) 35%,rgba(255,255,255,.06) 65%,rgba(255,88,24,.6));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+#plan .quiz .qh{font-size:clamp(1.6rem,3vw,2.15rem);letter-spacing:-.02em}
+
+/* progress: three labeled segments instead of dots */
+#plan .qprog{gap:16px;margin-bottom:26px;padding-bottom:28px;position:relative}
+#plan .qpads{flex:1;gap:8px}
+#plan .qpads li{flex:1;width:auto;height:6px;border:0;border-radius:99px;clip-path:none;background:var(--surface-2);position:relative;box-shadow:inset 0 0 0 1px var(--line-strong)}
+#plan .qpads li+li{margin-left:0}
+#plan .qpads li+li::before{display:none}
+#plan .qpads li::after{position:absolute;left:0;top:14px;font:600 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);white-space:nowrap}
+#plan .qpads li:nth-child(1)::after{content:"Your PC"}
+#plan .qpads li:nth-child(2)::after{content:"Budget"}
+#plan .qpads li:nth-child(3)::after{content:"You"}
+#plan .qpads li.done,#plan .qpads li.now{background:linear-gradient(90deg,#ff8a3d,var(--orange));box-shadow:0 0 14px rgba(255,88,24,.55)}
+#plan .qpads li.now::after,#plan .qpads li.done::after{color:var(--text)}
+#plan .qpads li.now{animation:qpulse 2.4s ease-in-out infinite}
+@keyframes qpulse{50%{box-shadow:0 0 22px rgba(255,88,24,.85)}}
+@media (prefers-reduced-motion:reduce){#plan .qpads li.now{animation:none}}
+
+/* "What will this PC run?": each use gets its own color, no icons */
+#plan .qcards.uses{gap:12px}
+#plan .qcards.uses .qcard{--c:255,88,24;min-height:118px;padding:20px 18px 16px;overflow:hidden;background:linear-gradient(180deg,rgba(var(--c),.09),transparent 60%),var(--surface-2);border-color:rgba(var(--c),.28);transition:transform .2s var(--ease),border-color .2s,box-shadow .2s,background .2s}
+#plan .qcards.uses .qcard::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,rgb(var(--c)),rgba(var(--c),0))}
+#plan .qcards.uses .qcard .ico-tile{display:none}
+#plan .qcards.uses .qc-t{font:700 18px/1.2 var(--head);letter-spacing:-.01em;color:var(--text)}
+#plan .qcards.uses .qcard:hover{transform:translateY(-3px);border-color:rgba(var(--c),.7);box-shadow:0 14px 34px -14px rgba(var(--c),.6)}
+#plan .qcards.uses .qcard.sel{border-color:rgb(var(--c));box-shadow:inset 0 0 0 1px rgb(var(--c)),0 0 30px -6px rgba(var(--c),.55);background:linear-gradient(180deg,rgba(var(--c),.24),rgba(var(--c),.06) 70%),var(--surface-2)}
+#plan .qcards.uses .qcard.sel::after{background-color:rgb(var(--c))}
+#plan .qcards.uses .qcard:nth-child(1){--c:255,88,24}
+#plan .qcards.uses .qcard:nth-child(2){--c:232,72,255}
+#plan .qcards.uses .qcard:nth-child(3){--c:64,160,255}
+#plan .qcards.uses .qcard:nth-child(4){--c:34,211,166}
+#plan .qcards.uses .qcard:nth-child(5){--c:255,176,32}
+#plan .qcards.uses .qcard:nth-child(6){--c:167,139,250}
+#plan .qcards.uses .qcard:nth-child(7){--c:160,166,176}
+@media (prefers-reduced-motion:reduce){#plan .qcards.uses .qcard:hover{transform:none}}
+@media (max-width:640px){#plan .quiz{padding:24px 18px 20px}}
+#plan .qcards.uses .qc-t{padding-right:24px;overflow-wrap:normal;word-break:normal;hyphens:none}
+#plan .qcards.uses .qcard:last-child:nth-child(3n+1),#plan .qcards.uses .qcard:last-child:nth-child(2n+1){min-height:0}
+@media (max-width:640px){#plan .qcards.uses{gap:10px}#plan .qcards.uses .qcard{padding:16px 12px 14px;min-height:104px}#plan .qcards.uses .qc-t{font-size:15px;padding-right:20px}#plan .qcards.uses .qcard.sel::after{top:8px;right:8px;width:18px;height:18px}}
+
+/* orange triangles: only on the request forms (where customers act) */
+.pinned::before{display:none}
+#request-form.pinned::before,#ask-form.pinned::before{display:block}
+.checklist li::before{content:"";clip-path:none;width:12px;height:12px;top:.38em;background:var(--orange);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.5 6.5l3 3 6-7' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.5 6.5l3 3 6-7' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.chips-row span::before{clip-path:none;border-radius:50%;width:6px;height:6px;top:.55em}
+#plan .flow::before{display:none}
+#plan .flow li::before{background:none;padding:0}
+#plan .flow li::before{-webkit-text-stroke:0;color:rgba(255,88,24,.38)}
+#plan .flow li:first-child::before{color:var(--orange)}
+#plan .flow li::before{color:rgba(255,120,64,.78)}
+#plan .flow li:first-child::before{color:var(--orange)}
+#plan .flow li::before{color:var(--orange);text-shadow:0 0 24px rgba(255,88,24,.55)}
+#plan .flow li{position:relative}
+#plan .flow li:not(:last-child)::after{content:"";position:absolute;top:13px;right:-6px;width:34px;height:16px;background:var(--orange);filter:drop-shadow(0 0 8px rgba(255,88,24,.7));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 16'%3E%3Cpath d='M1 8h29M23 2l7 6-7 6' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 16'%3E%3Cpath d='M1 8h29M23 2l7 6-7 6' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+@media (max-width:900px){#plan .flow li:not(:last-child)::after{display:none}#plan .flow li:nth-child(odd)::after{display:block;right:0}}
+@media (max-width:640px){#plan .flow li:nth-child(odd)::after{top:9px;width:26px;right:-4px}}
+#plan .flow li:not(:last-child)::after{right:auto;left:calc(50% + 20px)}
+@media (max-width:900px){#plan .flow li:nth-child(odd)::after{right:auto;left:calc(50% + 14px)}}
+@media (max-width:640px){#plan .flow li:nth-child(odd)::after{right:auto;left:calc(50% + 10px)}}
+/* steps: centered over the planner, arrows on the column boundaries */
+#plan .flow{max-width:940px;margin-left:auto;margin-right:auto;text-align:center}
+#plan .flow li::before{margin-left:auto;margin-right:auto}
+#plan .flow li:not(:last-child)::after{left:calc(100% + 12px - 17px)}
+@media (max-width:900px){#plan .flow li:nth-child(odd)::after{left:calc(100% + 12px - 17px)}}
+@media (max-width:640px){#plan .flow li:nth-child(odd)::after{left:calc(100% + 8px - 13px)}}
+
+/* ---------- Custom PCs: one centered column, matching rhythm ---------- */
+
+#plan .section-head,#parts .section-head,#build-faq .section-head{display:block;text-align:center;max-width:720px;margin:0 auto 40px}
+#plan .section-head h2,#parts .section-head h2,#build-faq .section-head h2{margin-bottom:12px}
+#plan .section-head p,#parts .section-head p,#build-faq .section-head p{max-width:none;margin:0 auto}
+#parts .wrap>*:not(.section-head){max-width:940px;margin-left:auto;margin-right:auto}
+#parts .sub{margin-top:36px!important;margin-bottom:14px;font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
+#parts .note{text-align:center}
+#build-faq .faq{max-width:780px;margin-left:auto;margin-right:auto}
+.end-cta .wrap{max-width:720px}
+@media (max-width:640px){.end-cta .hero-actions{flex-direction:column;align-items:stretch}.end-cta .hero-actions .btn{width:100%}}
+
+/* ---------- site-wide symmetry (v2.0.1) ---------- */
+.section-head{display:block;text-align:center;max-width:720px;margin:0 auto 40px}
+.section-head h2{margin-bottom:12px}
+.section-head p{max-width:none;margin:0 auto}
+/* same rhythm everywhere: a short gap under each page's top section, 88px between sections */
+/* one spacing scale for every page: --sp between sections, --sp-top under each page's top section */
+:root{--sp:88px;--sp-top:48px}
+@media (max-width:640px){:root{--sp:60px;--sp-top:32px}}
+main .section,main .group{padding-top:var(--sp)!important;padding-bottom:var(--sp)!important}
+main .page-hero{padding-bottom:28px!important}
+@media (max-width:640px){main .page-hero{padding-bottom:20px!important}}
+main .page-hero + .section,main .page-hero + .stats + .section,main .stats + .section,main .page-hero + .group{padding-top:var(--sp-top)!important}
+/* single-column content sits on one centered column */
+.faq,.faq-tools,.faq-group,.sheet,.goals-note,.section > .wrap > .note{max-width:940px;margin-left:auto;margin-right:auto}
+.section > .wrap > .note,.goals-note{text-align:center}
+/* phones: main buttons full width, like the top of each page */
+@media (max-width:640px){.group-cta,.hero-actions{flex-direction:column;align-items:stretch}.group-cta .btn,.hero-actions .btn{width:100%}}
+.req-tabs{margin-left:auto;margin-right:auto}
+.group-cta{justify-content:center}
+.section-head p{max-width:640px!important}
+.group .sheet{max-width:none}
+
+/* budget slider (v2.0.1) */
+.quiz .qmoney{display:flex;align-items:baseline;justify-content:center;gap:10px;background:none;border:0;padding:6px 0 2px}
+.quiz .qmoney:focus-within{border:0}
+.quiz .qmoney output{font:800 clamp(2.2rem,6vw,3rem)/1 var(--head);letter-spacing:-.02em;color:var(--orange);text-shadow:0 0 24px rgba(255,88,24,.5)}
+.quiz .qall{font:600 13px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
+.quiz .qsplit.is-empty ~ * .qmoney output,.quiz .qbudget:not(:has(.qslider.is-set)) .qmoney output{font-size:clamp(1.3rem,4vw,1.6rem);color:var(--text-3);text-shadow:none}
+.qslider{-webkit-appearance:none;appearance:none;width:100%;height:28px;margin:10px 0 4px;background:transparent;cursor:pointer;--p:50%}
+.qslider:focus{outline:none}
+.qslider::-webkit-slider-runnable-track{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--orange) var(--p),var(--surface-2) var(--p));box-shadow:inset 0 0 0 1px var(--line-strong)}
+.qslider::-moz-range-track{height:8px;border-radius:99px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line-strong)}
+.qslider::-moz-range-progress{height:8px;border-radius:99px;background:var(--orange)}
+.qslider:not(.is-set)::-webkit-slider-runnable-track{background:var(--surface-2)}
+.qslider:not(.is-set)::-moz-range-progress{background:transparent}
+.qslider::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:#fff;border:4px solid var(--orange);box-shadow:0 0 0 6px rgba(255,88,24,.18),0 0 18px rgba(255,88,24,.6);transition:transform .15s}
+.qslider::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--orange);box-shadow:0 0 0 6px rgba(255,88,24,.18),0 0 18px rgba(255,88,24,.6)}
+.qslider:active::-webkit-slider-thumb{transform:scale(1.12)}
+.qslider:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--orange)}
+.qslider:not(.is-set)::-webkit-slider-thumb{animation:qnudge 1.8s ease-in-out infinite}
+@keyframes qnudge{50%{box-shadow:0 0 0 12px rgba(255,88,24,.08),0 0 22px rgba(255,88,24,.7)}}
+@media (prefers-reduced-motion:reduce){.qslider:not(.is-set)::-webkit-slider-thumb{animation:none}}
+.quiz .qends{display:flex;justify-content:space-between;font-size:12px;color:var(--text-3);margin-bottom:6px}
+.quiz input.qslider,.quiz input.qslider:focus{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;min-height:0;height:28px;outline:none}
+
+/* planner: connected button bars instead of round bubbles (v2.0.1) */
+#plan .qchips{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;border:1px solid var(--line-strong);border-radius:10px;overflow:hidden;background:var(--surface-2)}
+#plan .qchips label{justify-content:center;text-align:center;border:0;border-radius:0;border-left:1px solid var(--line-strong);background:transparent;padding:11px 8px;font-size:14px;font-weight:500;color:var(--text-2);line-height:1.25;transition:background .15s,color .15s}
+#plan .qchips label:first-child{border-left:0}
+@media (hover:hover){#plan .qchips label:hover{background:rgba(255,255,255,.04);color:var(--text)}}
+#plan .qchips label.sel,#plan .qchips label:has(input:checked){background:linear-gradient(180deg,rgba(255,88,24,.95),#e8480f);color:#fff;border-color:transparent;box-shadow:0 0 18px -4px rgba(255,88,24,.7)}
+#plan .qchips label.sel+label,#plan .qchips label:has(input:checked)+label{border-left-color:transparent}
+#plan .qchips label:has(input:focus-visible){outline:2px solid #fff;outline-offset:-3px}
+#plan .quiz .qrow{grid-template-columns:210px 1fr;padding:12px 0}
+#plan .qother{margin:12px 0 0}
+#plan .qother[hidden]{display:none}
+/* Windows: three simple cards */
+#plan .qcards.win{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:8px}
+#plan .qcards.win .qcard{min-height:0;padding:14px 14px 12px}
+#plan .qcards.win .qc-t{font:700 15px/1.25 var(--head);color:var(--text);padding-right:20px}
+#plan .qcards.win .qc-h{font-size:12.5px}
+@media (max-width:640px){#plan .quiz .qrow{grid-template-columns:1fr;gap:8px}#plan .qchips label{font-size:13px;padding:11px 4px}#plan .qcards.win{grid-template-columns:1fr}}
+#plan .qrows .qother{margin:0;padding:0 0 12px;border-bottom:1px solid var(--line)}
+@media (min-width:641px){#plan .qrows .qother{padding-left:224px}}
+
+/* ---------- planner step 1 redesign (v2.0.1) ---------- */
+#plan .qkick{display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;padding:6px 14px 6px 12px;border:1px solid rgba(255,88,24,.45);border-radius:99px;background:rgba(255,88,24,.08);font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:#ffb38f}
+#plan .qdot{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 10px var(--orange);animation:qpulse 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){#plan .qdot{animation:none}}
+#plan .q-s1 .qh{font-size:clamp(2rem,4.4vw,2.8rem);letter-spacing:-.03em;margin-bottom:6px}
+#plan .q-s1>.qp{font-size:16px;margin-bottom:22px}
+#plan .qcards.uses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#plan .qcards.uses .ucard{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:168px;padding:16px 16px 14px;border-radius:16px;border:1px solid rgba(var(--c),.3);background:radial-gradient(120% 90% at 100% 0%,rgba(var(--c),.16),transparent 55%),var(--surface-2)}
+#plan .qcards.uses .ucard::before{display:none}
+#plan .qcards.uses .ucard .uc-n{font:700 12px/1 var(--mono,ui-monospace,monospace);letter-spacing:.1em;color:rgb(var(--c));opacity:.9}
+#plan .qcards.uses .ucard .qc-t{font:800 18px/1.15 var(--head);letter-spacing:-.01em;margin-top:4px;padding-right:22px}
+#plan .qcards.uses .ucard .qc-h{font-size:12.5px;line-height:1.4;color:var(--text-3);flex:1}
+#plan .qcards.uses .ucard .uc-p{font:600 12px var(--body);color:var(--text-2);padding-top:10px;border-top:1px solid rgba(var(--c),.25);width:100%}
+#plan .qcards.uses .ucard:hover{transform:translateY(-3px);border-color:rgba(var(--c),.75);box-shadow:0 18px 40px -18px rgba(var(--c),.7)}
+#plan .qcards.uses .ucard.sel{border-color:rgb(var(--c));background:linear-gradient(160deg,rgba(var(--c),.55),rgba(var(--c),.18) 60%,rgba(var(--c),.08)),var(--surface-2);box-shadow:0 0 0 1px rgb(var(--c)),0 16px 40px -14px rgba(var(--c),.8)}
+#plan .qcards.uses .ucard.sel .qc-h{color:rgba(255,255,255,.85)}
+#plan .qcards.uses .ucard.sel .uc-n,#plan .qcards.uses .ucard.sel .uc-p{color:#fff;border-top-color:rgba(255,255,255,.3)}
+#plan .qcards.uses .ucard.sel::after{background-color:#fff;filter:none}
+#plan .qcards.uses .ucard:nth-child(8){--c:230,230,235;border-style:dashed}
+#plan .qcards.uses .ucard:last-child:nth-child(3n+1),#plan .qcards.uses .ucard:last-child:nth-child(2n+1){min-height:168px}
+/* programs: a command-line style box */
+#plan .qcon-box{display:flex;align-items:flex-start;gap:8px;padding:12px 14px;border:1px solid var(--line-strong);border-radius:12px;background:#0b0c0f;font-family:var(--mono,ui-monospace,monospace);transition:border-color .15s,box-shadow .15s}
+#plan .qcon-box:focus-within{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,88,24,.18)}
+#plan .qcon-p{color:var(--orange);font:700 18px/1.4 var(--mono,ui-monospace,monospace);text-shadow:0 0 10px rgba(255,88,24,.6)}
+#plan .qcon-box textarea,#plan .qcon-box input{flex:1;border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;min-height:0;font:500 15px/1.5 var(--mono,ui-monospace,monospace);color:var(--text);resize:vertical;outline:none}
+@media (max-width:900px){#plan .qcards.uses{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){#plan .qcards.uses .ucard{min-height:150px;padding:14px 12px 12px}#plan .qcards.uses .ucard .qc-t{font-size:16px}#plan .qkick{font-size:11px}}
+
+/* step 1 tiles: custom icons, one orange accent, no per-category colors or numbers */
+#plan .qcards.uses .ucard,#plan .qcards.uses .ucard:nth-child(n){--c:255,88,24;border-style:solid;border-color:var(--line-strong);background:var(--surface-2)}
+#plan .qcards.uses .ucard .uc-p{border-top-color:var(--line)}
+#plan .qcards.uses .ucard:nth-child(8){border-style:dashed}
+#plan .uc-i{display:grid;place-items:center;width:46px;height:46px;margin-bottom:6px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px var(--line-strong);color:#d9dbe0;transition:color .2s,box-shadow .2s,background .2s}
+#plan .uc-i svg{width:26px;height:26px}
+#plan .uc-i .a{fill:var(--orange);stroke:none;filter:drop-shadow(0 0 3px rgba(255,88,24,.7))}
+#plan .uc-i .as{stroke:var(--orange)}
+#plan .qcards.uses .ucard:hover{border-color:rgba(255,88,24,.6);box-shadow:0 18px 40px -20px rgba(255,88,24,.55)}
+#plan .qcards.uses .ucard:hover .uc-i{box-shadow:inset 0 0 0 1px rgba(255,88,24,.5)}
+#plan .qcards.uses .ucard.sel{border-color:var(--orange);background:radial-gradient(130% 100% at 0% 0%,rgba(255,88,24,.22),transparent 60%),var(--surface-2);box-shadow:0 0 0 1px var(--orange),0 16px 40px -16px rgba(255,88,24,.7)}
+#plan .qcards.uses .ucard.sel .uc-i{color:#fff;background:linear-gradient(180deg,rgba(255,88,24,.35),rgba(255,88,24,.15));box-shadow:inset 0 0 0 1px rgba(255,88,24,.8),0 0 16px rgba(255,88,24,.45)}
+#plan .qcards.uses .ucard.sel .qc-h{color:var(--text-2)}
+#plan .qcards.uses .ucard.sel .uc-p{color:var(--text);border-top-color:rgba(255,88,24,.35)}
+#plan .qcards.uses .ucard.sel::after{background-color:var(--orange)}
+#plan .qcards.uses .ucard{min-height:178px}
+@media (max-width:640px){#plan .uc-i{width:40px;height:40px}#plan .uc-i svg{width:22px;height:22px}#plan .qcards.uses .ucard{min-height:160px}}
+
+#plan .qcards.uses .ucard{min-height:150px}#plan .qcards.uses .ucard .qc-h{font-size:13.5px}
+/* ---------- v2.0.2: one pricing box, every price on one page ---------- */
+.group,#pickup{scroll-margin-top:var(--hh,68px)!important}
+.group-head{grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:center}
+.group-head>div:last-child,.group-head>div{padding-top:0}
+.group-head p{max-width:40em;margin-top:12px}
+.group-head>.group-art,#hot .group-head>.group-art{margin:0;max-width:260px;justify-self:end;display:block}
+@media (max-width:900px){.group-head{grid-template-columns:1fr}.group-head>.group-art,#hot .group-head>.group-art{display:none}}
+.how-price{padding-block:8px 48px}
+.how-price h2{font-size:clamp(1.4rem,2.6vw,1.8rem)}
+.how-price .price-how{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px}
+.how-price .price-how li{padding:18px}
+.how-price .price-how li b{color:var(--text)}
+.how-price .price-how span{font-size:15px}
+.section.how-price>.wrap>.note{max-width:none;margin:16px 0 0;text-align:left;font-size:16px;color:var(--text)}
+.promises{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px;font-size:15px;color:var(--text-2)}
+.promises b{color:var(--text)}
+@media (max-width:1000px){.how-price .price-how{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.how-price .price-how{grid-template-columns:1fr}}
+.book{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:center}
+.book h2{margin-bottom:18px}
+.book .checklist{display:grid;grid-template-columns:1fr!important;gap:12px}
+.book .call-art{max-width:300px;margin:0}
+@media (max-width:900px){.book{grid-template-columns:1fr}.book .call-art{display:none}}
+
+.how-price .price-how{grid-template-columns:repeat(3,minmax(0,1fr))}
+.how-price .price-how li{display:flex;flex-direction:column}
+.how-price .price-how li b{font-size:17px;line-height:1.3}
+.how-price .price-how em{font:700 20px/1.25 var(--head);color:var(--orange);margin:2px 0 8px}
+@media (max-width:900px){.how-price .price-how{grid-template-columns:1fr}}
+
+/* each promise gets its own icon, never one repeated marker */
+.promises li,.checklist.ilist li{display:flex;gap:12px;align-items:flex-start;padding-left:0}
+.promises .ico,.checklist.ilist .ico{flex:none;width:22px;height:22px;margin-top:1px}
+.checklist.ilist li::before,.hero-badges li::before{display:none!important}
+.promises{gap:12px;font-size:16px}
+.hero-badges li{display:inline-flex;align-items:center;gap:8px;padding:7px 13px 7px 10px}
+.hero-badges .ico{width:17px;height:17px}
+
+.how-price .promises{margin-top:28px}
+
+/* ---------- Services hover menu: mouse and wide screens only; phones just open the page ---------- */
+.svc-menu,.chev{display:none}
+@media (hover:hover) and (min-width:901px){
+.chev{display:inline-block;width:9px;height:6px;margin-left:6px;vertical-align:middle;transition:transform .2s}
+.has-menu{position:relative}
+.svc-menu{display:block;position:absolute;top:100%;left:50%;width:330px;padding-top:14px;transform:translate(-50%,6px);opacity:0;visibility:hidden;transition:opacity .16s,transform .16s,visibility .16s;z-index:60}
+.has-menu:hover .svc-menu,.has-menu:focus-within .svc-menu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.has-menu.shut .svc-menu{opacity:0;visibility:hidden}
+.has-menu:hover .chev,.has-menu:focus-within .chev{transform:rotate(180deg)}
+.svc-in{background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;padding:8px;box-shadow:0 24px 60px -20px rgba(0,0,0,.8)}
+.nav ul .svc-in a{display:flex;align-items:center;gap:14px;padding:10px 12px;border-radius:9px;white-space:normal;min-height:0;box-shadow:none}
+.nav ul .svc-in a:hover,.nav ul .svc-in a:focus-visible{background:var(--surface-2)}
+.svc-in .ico{flex:none;width:22px;height:22px}
+.svc-in b{display:block;font-size:15px;font-weight:600;color:var(--text);line-height:1.3}
+.svc-in small{display:block;font-size:13px;color:var(--text-2);line-height:1.4}
+}
+@media (prefers-reduced-motion:reduce){.svc-menu,.chev{transition:none!important}}
+
+.how-price .price-how{grid-template-columns:repeat(2,minmax(0,1fr))}
+.section.how-price>.wrap>.note+.note{margin-top:6px}
+@media (max-width:760px){.how-price .price-how{grid-template-columns:1fr}}
