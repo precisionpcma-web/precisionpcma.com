@@ -242,7 +242,7 @@ var PPC_FAIL = 'That didn\'t send. Check your internet and try again, or email p
     board.querySelector('.s-ram small').textContent = tuning ? 'Tuned timings' : (ex.length ? 'XMP or EXPO' : '');
     board.querySelector('.s-psu').classList.toggle('lit', cables || ex.length > 0);
     board.querySelector('.s-psu small').textContent = cables ? 'Sleeved cables' : (ex.length ? 'Sized to the build' : '');
-    var total = 175, rows = '<div><span>Build labor</span><span>$175</span></div>';
+    var total = 150, rows = '<div><span>Build labor</span><span>$150</span></div>';
     if (tuning) { total += 125; rows += '<div><span>Advanced tuning</span><span>from $125</span></div>'; }
     if (cables) { total += 15; rows += '<div><span>Sleeved or custom cables</span><span>$15</span></div>'; }
     var b = picked('budget');
@@ -378,17 +378,16 @@ function statsHTML(rows, empty) {
   var back = document.getElementById('q-back'), next = document.getElementById('q-next'), stepLbl = document.getElementById('q-step');
   var pads = form.querySelectorAll('.qpads li');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var A = { uses: [], apps: '', gear: '', budget: '', win: [], store: [], storeother: '', own: [], ownparts: '', xfer: [], size: [], usbc: [], style: '', more: '', reach: [], first: '', last: '', name: '', bizname: '', town: '', phone: '', email: '' };
+  var A = { uses: [], apps: '', gear: '', budget: '', win: [], store: [], storeother: '', xfer: [], size: [], usbc: [], style: '', more: '', reach: [], first: '', last: '', name: '', bizname: '', town: '', phone: '', email: '' };
   var USES = [['Gaming','game','Fortnite, Warzone, modded Minecraft, whatever you\'re into'],['Streaming','stream','Go live without your game stuttering'],['Photo or video editing','video','Smooth timelines, fast exports'],['Music and audio','music','Big sessions, no crackles or dropouts'],['3D, CAD or engineering','cube','Renders that don\'t take all night'],['AI on your own PC','ai','Your own chatbots and image tools, at home'],['Office or school','school','Quick, quiet and fine with 40 open tabs'],['Something else','other','Tell us what you\'re up to']];
   var WIN = [['I\'ll bring my own', 0, 'We install Windows 11 and you enter your own key'], ['Windows 11 Home', 140, 'Adds $140. We supply the license and activate it'], ['Windows 11 Pro', 175, 'Adds $175. Includes Remote Desktop and BitLocker']];
   var PICKS = [
     ['store', 'Storage', ['500 GB', '1 TB', '2 TB', 'Something else']],
-    ['own', 'Parts you already have', ['Yes', 'No']],
     ['xfer', 'Move files from your old PC (costs extra, shown on your build sheet)', ['Yes', 'No']],
     ['size', 'Case size', ['Full size', 'Mid size', 'Compact']],
     ['usbc', 'USB-C ports', ['Need them', 'Don\'t care']]
   ];
-  var LABOR = 175;
+  var LABOR = 150;
   /* internal only: usual starting point per use, all in. Never shown to customers; flags low budgets in Ben's email */
   var START = { 'Gaming': 1200, 'Streaming': 1400, 'Photo or video editing': 1400, 'Music and audio': 1100, '3D, CAD or engineering': 1600, 'AI on your own PC': 2000, 'Office or school': 800 };
   var BASE = 800;
@@ -452,14 +451,13 @@ function statsHTML(rows, empty) {
     },
     function () {
       return '<h2 class="qh">Budget and setup</h2>' +
-        '<div class="field qbudget"><label for="q-budget">Your total budget</label><p class="qp">Everything included: parts, our $175 labor, Windows and tax.</p><div class="qmoney"><output id="q-budget-out" for="q-budget">Move the slider</output><span class="qall">total</span></div><input type="range" class="qslider" id="q-budget" min="0" max="' + (STOPS.length - 1) + '" step="1" value="' + (A.budget ? stopIndex(budgetNum()) : stopIndex(1200)) + '" /><div class="qends" aria-hidden="true"><span>$500</span><span>$6,000+</span></div></div>' +
+        '<div class="field qbudget"><label for="q-budget">Your total budget</label><p class="qp">Everything included: parts, our $150 labor, Windows and tax. If we buy the parts for you, it\'s $25 more.</p><div class="qmoney"><output id="q-budget-out" for="q-budget">Move the slider</output><span class="qall">total</span></div><input type="range" class="qslider" id="q-budget" min="0" max="' + (STOPS.length - 1) + '" step="1" value="' + (A.budget ? stopIndex(budgetNum()) : stopIndex(1200)) + '" /><div class="qends" aria-hidden="true"><span>$500</span><span>$6,000+</span></div></div>' +
         '<div class="qsplit is-empty" id="q-split" aria-live="polite"><div class="qbar" aria-hidden="true"><i class="s-labor"></i><i class="s-win"></i><i class="s-parts"></i></div>' +
-        '<ul class="qkey"><li class="k-labor"><i></i>Labor <b>$175</b></li><li class="k-win"><i></i>Windows <b></b></li><li class="k-parts"><i></i>Parts and tax <b></b></li></ul><p class="qnote"></p></div>' +
+        '<ul class="qkey"><li class="k-labor"><i></i>Labor <b>$150</b></li><li class="k-win"><i></i>Windows <b></b></li><li class="k-parts"><i></i>Parts and tax <b></b></li></ul><p class="qnote"></p></div>' +
         '<h3 class="qsub" id="qh-win">Windows 11</h3><p class="qp">Bring your own key, or we supply a genuine license and activate it for you.</p><div class="qcards win" role="group" aria-labelledby="qh-win">' + WIN.map(function (x) { return card('win', x[0], x[0], x[2]); }).join('') + '</div>' +
         '<h3 class="qsub">A few quick choices <small>(skip any you\'re not sure about)</small></h3><div class="qrows">' +
         PICKS.map(function (p) { return '<div class="qrow"><span class="qrow-l">' + p[1] + '</span>' + chips(p[0], p[2], p[1]) + '</div>' +
-          (p[0] === 'store' ? '<div class="field qother"' + (isSel('store', 'Something else') ? '' : ' hidden') + '><label for="q-storeother">How much storage?</label><input id="q-storeother" value="' + esc(A.storeother) + '" placeholder="For example: 4 TB, or 1 TB fast plus 4 TB for files" /></div>' : '') +
-          (p[0] === 'own' ? '<div class="field qother qown"' + (isSel('own', 'Yes') ? '' : ' hidden') + '><label for="q-ownparts">List them, as exactly as you can</label><p class="qp">Brand and model for each one, so we can check they work together. We test used parts before ordering the rest.</p><textarea id="q-ownparts" rows="3" placeholder="For example: NVIDIA RTX 3070 Founders Edition, Corsair RM750x power supply, Samsung 990 Pro 2 TB">' + esc(A.ownparts) + '</textarea></div>' : ''); }).join('') + '</div>' +
+          (p[0] === 'store' ? '<div class="field qother"' + (isSel('store', 'Something else') ? '' : ' hidden') + '><label for="q-storeother">How much storage?</label><input id="q-storeother" value="' + esc(A.storeother) + '" placeholder="For example: 4 TB, or 1 TB fast plus 4 TB for files" /></div>' : ''); }).join('') + '</div>' +
         '<div class="field" style="margin-top:18px"><label for="q-style">Look and lighting <small>(optional)</small></label><input id="q-style" value="' + esc(A.style) + '" placeholder="For example: all black, no RGB. Or RGB in a blue and white theme" /></div>';
     },
     function () {
@@ -474,13 +472,12 @@ function statsHTML(rows, empty) {
     }
   ];
   function grab() {
-    ['apps', 'gear', 'storeother', 'ownparts', 'style', 'more', 'first', 'last', 'bizname', 'town', 'phone', 'email'].forEach(function (k) { var el = document.getElementById('q-' + k); if (el) A[k] = el.value.replace(/[<>]/g, '').trim(); });
+    ['apps', 'gear', 'storeother', 'style', 'more', 'first', 'last', 'bizname', 'town', 'phone', 'email'].forEach(function (k) { var el = document.getElementById('q-' + k); if (el) A[k] = el.value.replace(/[<>]/g, '').trim(); });
     A.name = (A.first + ' ' + A.last).trim();
   }
   function check() {
     if (step === 0 && !A.apps) return 'Type a few programs or games you use.';
     if (step === 1 && budgetNum() < 1) return 'Move the slider to set your total budget.';
-    if (step === 1 && isSel('own', 'Yes') && !A.ownparts) return 'List the parts you already have, with brand and model.';
     if (step === 2) {
       if (!A.first || !A.last) return 'Add your first and last name.';
       if (!A.town) return 'Add your town so we can work out delivery.';
@@ -526,8 +523,7 @@ function statsHTML(rows, empty) {
     t.parentNode.classList.toggle('sel', t.checked);
     err.style.display = 'none';
     if (t.name === 'win') split();
-    if (t.name === 'store') { var o = stage.querySelector('.qother:not(.qown)'); if (o) o.hidden = !isSel('store', 'Something else'); }
-    if (t.name === 'own') { var q = stage.querySelector('.qown'); if (q) q.hidden = !isSel('own', 'Yes'); }
+    if (t.name === 'store') { var o = stage.querySelector('.qother'); if (o) o.hidden = !isSel('store', 'Something else'); }
   });
   document.addEventListener('click', function (e) {
     var u = e.target.closest('[data-use]'); if (!u) return;
@@ -547,7 +543,7 @@ function statsHTML(rows, empty) {
     var p = { subject: 'Build request: ' + A.name + ', ' + A.town + ', ' + money(t),
       programs_and_games: A.apps, uses: list(A.uses), plugs_into_it: A.gear,
       total_budget: money(t) + ' all in (about ' + money(Math.max(t - LABOR - w, 0)) + ' for parts and tax)' + (t < need().n ? '. BELOW the usual starting point for ' + (need().who.length ? list(need().who) : 'a new build') + ' (' + money(need().n) + '): shown the heads-up' : ''),
-      parts_they_already_have: isSel('own', 'Yes') ? (A.ownparts || 'Yes, not listed') : (A.own[0] === 'No' ? 'None' : ''), windows: A.win[0], storage: storage, move_files_from_old_pc: A.xfer[0], usb_c_ports: A.usbc[0],
+      windows: A.win[0], storage: storage, move_files_from_old_pc: A.xfer[0], usb_c_ports: A.usbc[0],
       case_size: A.size[0], look_and_lighting: A.style, tell_us_more: A.more,
       first_name: A.first, last_name: A.last, town: A.town, phone: A.phone, email: A.email, preferred_contact: list(A.reach), business_name: A.bizname };
     Object.keys(p).forEach(function (k) { if (!p[k]) delete p[k]; });

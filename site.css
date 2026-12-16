@@ -1316,3 +1316,48 @@ main .page-hero + .section,main .page-hero + .stats + .section,main .stats + .se
 .how-price .price-how{grid-template-columns:repeat(2,minmax(0,1fr))}
 .section.how-price>.wrap>.note+.note{margin-top:6px}
 @media (max-width:760px){.how-price .price-how{grid-template-columns:1fr}}
+
+/* ---------- line everything up (v2.0.3) ---------- */
+/* price rows: the request link always sits on its own line, flush with the text */
+.line .desc{max-width:none;text-wrap:pretty}
+.line .desc .req-this{display:table;margin:6px 0 0}
+p,li,.section-head p{text-wrap:pretty}
+.section > .wrap > .note,.goals-note{text-wrap:balance}
+/* promise strip: icons and headings share one line across the row */
+.stats li{align-items:flex-start}
+.stats li b{line-height:1.35;margin-bottom:2px}
+.stats li span{line-height:1.5}
+.stats li div>span{display:block}
+/* Services: headings, text and buttons share the left edge; pictures sit on the right edge */
+.group .group-cta{justify-content:flex-start}
+.group-head>.group-art .die-cap{text-align:center}
+/* tune-up table: each column centered under its price */
+.matrix th,.matrix td{vertical-align:middle}
+.matrix thead th{vertical-align:top}
+.matrix th:first-child{vertical-align:bottom}
+.matrix th:not(:first-child),.matrix td:not(:first-child){text-align:center;padding-inline:12px}
+.matrix thead th small{display:block;font-weight:400;margin-top:2px}
+@media (min-width:641px){.matrix{table-layout:fixed}.matrix th:first-child{width:50%}}
+@media (max-width:640px){.matrix th:not(:first-child),.matrix td:not(:first-child){padding-inline:4px}.matrix{table-layout:fixed}.matrix th:first-child{width:42%}}
+/* request page: the two choices span the same width as the form below */
+.req-tabs{max-width:none}
+/* forms: a label with "(optional)" is the same height as one without */
+.field label small,.flabel small{line-height:1}
+@media (max-width:640px){
+  .nav ul{margin-left:-6px}
+  .goal h3{font-size:1.05rem}
+  .foot{flex-direction:column;align-items:flex-start;gap:14px}
+  .foot .brand{display:flex;padding-block:0}
+  .foot nav{display:grid;grid-template-columns:auto auto;gap:0 32px}
+  .foot>span{line-height:1.5}
+}
+/* FAQ plus signs: a square box on the first line, so it stays on the edge when it turns */
+.faq summary{align-items:flex-start;line-height:1.5}
+.faq summary::after{flex:none;display:grid;place-items:center;width:20px;height:20px;margin:2px -4px 0 0}
+.nb{font-style:normal;white-space:nowrap}
+@media (max-width:640px){.foot .sep{display:block;height:0;overflow:hidden}.foot>span a{padding-block:4px}}
+/* custom PCs: the $175 box and the extras box share the same inside edge */
+@media (min-width:641px){.bp{padding-inline:28px}}
+@media (max-width:640px){.bp{padding-inline:18px}}
+.matrix td{text-wrap:pretty}
+@media (min-width:641px){.matrix th:first-child{width:54%}}
