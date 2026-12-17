@@ -48,6 +48,11 @@ header{position:sticky;top:0;z-index:50;background:rgba(17,18,21,.96);backdrop-f
 .field label small,.hint{font-size:13px;font-weight:400;color:var(--text-3)}
 .field input,.field select,.field textarea{width:100%;background:var(--field);border:1px solid var(--field-line);border-radius:6px;color:var(--text);font:400 15px/1.4 var(--body);padding:11px 12px;appearance:none;transition:border-color .15s}
 .field select{background-image:linear-gradient(45deg,transparent 50%,var(--text-3) 50%),linear-gradient(135deg,var(--text-3) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+/* open drop-down lists: bright choices, bold orange group names (phones draw their own list) */
+.field select{color-scheme:dark}
+.field option{background:var(--field);color:var(--text);font-weight:400}
+.field option:disabled{color:var(--text-3)}
+.field optgroup{background:var(--field);color:var(--orange);font-weight:700;font-style:normal}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange)}
 .field input::placeholder,.field textarea::placeholder{color:#9a9791}
 .field textarea{min-height:88px;resize:vertical}
@@ -131,6 +136,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(17,18,21,.96);backdrop-f
 .faq summary::after{content:"+";color:var(--orange);font-weight:600;font-size:1.3rem;line-height:1;transition:transform .25s var(--ease)}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{padding-bottom:20px;max-width:44em;font-size:15px}
+.faq details p:not(:last-child){padding-bottom:12px}
 .faq details[open] p{animation:panel-in .3s var(--ease)}
 /* footer */
 footer{border-top:1px solid var(--line);padding-block:32px}
@@ -219,8 +225,7 @@ footer{border-top:1px solid var(--line);padding-block:32px}
 .search{flex:1;min-width:240px;max-width:460px;position:relative}
 .search input{width:100%;background:var(--field);border:1px solid var(--line-strong);border-radius:999px;color:var(--text);font:400 15px var(--body);padding:12px 18px 12px 42px}
 .search input:focus{border-color:var(--orange)}
-.search::before{content:"";position:absolute;left:17px;top:50%;width:12px;height:12px;border:2px solid var(--text-3);border-radius:50%;transform:translateY(-60%)}
-.search::after{content:"";position:absolute;left:28px;top:57%;width:7px;height:2px;background:var(--text-3);transform:rotate(45deg)}
+.search::before{content:"";position:absolute;left:16px;top:50%;width:18px;height:18px;margin-top:-9px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23b4b1ac' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='7.5' cy='7.5' r='5.5'/%3E%3Cpath d='M11.7 11.7L16 16'/%3E%3C/svg%3E") center/contain no-repeat}
 .faq-group[hidden]{display:none}
 .no-results{display:none;padding:24px 0;font-size:15px}
 /* mobile request bar */
@@ -233,7 +238,7 @@ footer{border-top:1px solid var(--line);padding-block:32px}
   .trace{grid-template-columns:1fr}
   .slot{min-height:44px;padding:8px}
   .slot small{display:none}
-  body.has-mbar{padding-bottom:76px}
+  body.has-mbar{padding-bottom:calc(78px + max(20px,env(safe-area-inset-bottom,0px)))}
 }
 @media (prefers-reduced-motion:reduce){
   .trace::after{transition:none}
@@ -261,7 +266,7 @@ footer{border-top:1px solid var(--line);padding-block:32px}
 @keyframes breathe{0%,100%{opacity:.75}50%{opacity:1}}
 .spec{margin-top:22px;display:grid;gap:0;border-top:1px solid var(--line)}
 .spec div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
-.spec dt{color:var(--text-3);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding-top:2px}
+.spec dt{color:var(--text-2);font-size:14px}
 .spec dd{color:var(--text);font-weight:600}
 .req{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
 .req-copy h2{font-size:clamp(1.6rem,3vw,2.1rem);margin-bottom:12px}
@@ -605,7 +610,7 @@ body{background:radial-gradient(900px 700px at -10% 40%,rgba(90,110,150,.08),tra
 .quiz .qkey li{display:flex;align-items:center;gap:6px}
 .quiz .qkey i{width:10px;height:10px;border-radius:3px;display:inline-block}
 .quiz .qkey b{color:var(--text);font-weight:600}
-.quiz .qsplit.is-empty .qkey{opacity:.5}
+.quiz .qsplit.is-empty .qkey{opacity:.85}
 .quiz .qnote{margin:12px 0 4px;padding:12px 14px;border-left:3px solid var(--orange);background:var(--orange-soft);border-radius:0 var(--radius) var(--radius) 0;color:var(--text-2);font-size:14px;line-height:1.5}
 .quiz .qsplit.is-empty .qnote{border-left-color:var(--line-strong);background:none;padding:4px 0 0 14px}
 .quiz .qsplit.is-low .qnote{border-left-color:#ffb020;background:rgba(255,176,32,.1);color:var(--text)}
@@ -839,7 +844,7 @@ body{background:radial-gradient(900px 700px at -10% 40%,rgba(90,110,150,.08),tra
   #plan .qrows .qother{padding-left:224px}
 }
 /* ---------- planner step 1 redesign ---------- */
-#plan .qkick{display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;padding:6px 14px 6px 12px;border:1px solid rgba(255,88,24,.45);border-radius:99px;background:rgba(255,88,24,.08);font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:#ffb38f}
+#plan .qkick{display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;padding:6px 14px 6px 12px;border:1px solid rgba(255,88,24,.45);border-radius:99px;background:rgba(255,88,24,.08);font:600 13px var(--body);letter-spacing:.06em;text-transform:uppercase;color:#ffb38f}
 #plan .qdot{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 10px var(--orange);animation:qpulse 2.4s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){
   #plan .qdot{animation:none}
@@ -868,7 +873,6 @@ body{background:radial-gradient(900px 700px at -10% 40%,rgba(90,110,150,.08),tra
 @media (max-width:640px){
   #plan .qcards.uses .ucard{min-height:150px;padding:14px 12px 12px}
   #plan .qcards.uses .ucard .qc-t{font-size:16px}
-  #plan .qkick{font-size:11px}
 }
 /* step 1 tiles: custom icons, one orange accent, no per-category colors or numbers */
 #plan .qcards.uses .ucard,#plan .qcards.uses .ucard:nth-child(n){--c:255,88,24;border-style:solid;border-color:var(--line-strong);background:var(--surface-2)}
@@ -1104,10 +1108,9 @@ footer a{padding-block:4px}
   .goal .ico-tile{grid-row:1/span 2;margin:2px 0 0}
   .group-cta,.hero-actions{flex-direction:column;align-items:stretch}
   .group-cta .btn,.hero-actions .btn{width:100%}
-  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;inset:auto 0 0;z-index:60;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(17,18,21,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);transition:transform .25s var(--ease),visibility .25s}
+  .mbar{display:grid;grid-template-columns:1fr;position:fixed;inset:auto 0 0;z-index:60;padding:12px 24px max(20px,calc(env(safe-area-inset-bottom,0px) + 8px));background:rgba(17,18,21,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);transition:transform .25s var(--ease),visibility .25s}
   .mbar.off{transform:translateY(110%);visibility:hidden}
   .mbar .btn{width:100%}
-  .mbar .btn-primary{background:rgba(255,255,255,.035);color:var(--text);border-color:var(--line-strong)}
   .jump{position:static}
 }
 @media (min-width:1001px){
@@ -1164,3 +1167,6 @@ footer a{padding-block:4px}
 @keyframes suline{0%{stroke-dashoffset:104;opacity:1}16%,92%{stroke-dashoffset:0;opacity:1}98%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:104;opacity:0}}
 @keyframes suhead{0%,11%{opacity:0;transform:translateX(-8px)}18%,92%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
 @keyframes suwifi{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* iPhones: the page reaches the screen edges, so keep text clear of the notch when the phone is sideways */
+body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}

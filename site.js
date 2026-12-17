@@ -186,7 +186,7 @@ var PPC_FAIL = 'That didn\'t send. Check your internet and try again, or email p
 
 /* ---------- phones: hide the bottom bar while the same button is already on screen ---------- */
 (function () {
-  var bar = document.querySelector('.mbar'), here = document.querySelectorAll('main .hero-actions, main .group-cta');
+  var bar = document.querySelector('.mbar'), here = document.querySelectorAll('main .hero-actions, main .group-cta, #plan');
   if (!bar || !here.length || !('IntersectionObserver' in window)) return;
   var seen = new Set();
   var io = new IntersectionObserver(function (es) {
@@ -304,7 +304,7 @@ var PPC_FAIL = 'That didn\'t send. Check your internet and try again, or email p
   function picked(name) { return Array.prototype.slice.call(document.querySelectorAll('input[name="' + name + '"]:checked')).map(function (i) { return i.value; }).join(', '); }
   function label(sel) { var el = document.getElementById(sel); return el && el.selectedIndex >= 0 ? el.options[el.selectedIndex].text : ''; }
   function clean(p) { Object.keys(p).forEach(function (k) { if (!p[k]) delete p[k]; }); return p; }
-  var SHORT = { diag: 'Not sure', virus: 'Virus cleanup', windows: 'Windows install', ssd: 'SSD upgrade', onsite: 'Internet or printer', help: 'Computer help', part: 'Part replacement', other: 'Other repair', 'cpu-thermal': 'Desktop thermal', 'laptop-thermal': 'Laptop thermal', 'tune-basic': 'Basic Tune-Up', 'tune-adv': 'Advanced Tune-Up', newpc: 'New PC setup', buying: 'Buying advice', parts: 'Parts list', worth: 'Worth fixing', other_q: 'Other' };
+  var SHORT = { diag: 'Not sure', virus: 'Virus cleanup', windows: 'Windows install', ssd: 'SSD upgrade', onsite: 'Internet or printer', help: 'Computer help', part: 'Part replacement', other: 'Other repair', 'cpu-thermal': 'Desktop thermal', 'laptop-thermal': 'Laptop thermal', 'tune-basic': 'Basic Tune-Up', 'tune-adv': 'Advanced Tune-Up', newpc: 'New PC setup', buying: 'Buying advice', parts: 'Custom PCs', worth: 'Repairs', pay: 'Prices', other_q: 'General' };
   var okEmail = function (s) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s); };
 
   /* arrive with the right service or topic picked: request.html?s=ssd#repair, ?q=parts#question */
@@ -319,7 +319,7 @@ var PPC_FAIL = 'That didn\'t send. Check your internet and try again, or email p
   var svc = document.getElementById('r-service');
   function msgRule() {
     var l = document.getElementById('r-msg-l'); if (!l || !svc) return;
-    var need = svc.value === 'diag' || svc.value === 'other' || svc.value === 'onsite' || svc.value === 'help' || svc.value === 'part';
+    var need = !svc.value || svc.value === 'diag' || svc.value === 'other' || svc.value === 'onsite' || svc.value === 'help' || svc.value === 'part';
     l.innerHTML = need ? 'What&#x27;s going on?' : 'Anything we should know? <small>(optional)</small>';
   }
   if (svc) { svc.addEventListener('change', msgRule); msgRule(); }
@@ -332,12 +332,13 @@ var PPC_FAIL = 'That didn\'t send. Check your internet and try again, or email p
     err.style.display = 'none';
     var first = val('r-first'), last = val('r-last'), phone = val('r-phone'), email = val('r-email'), town = val('r-town'), msg = val('r-msg');
     var key = svc ? svc.value : '', service = svc ? label('r-service') : 'Not given';
+    if (svc && !key) { show('Choose what you need from the list.'); return; }
     if (!first || !last) { show('Enter your first and last name.'); return; }
     if (phone.replace(/\D/g, '').length < 10) { show('Enter a 10-digit phone number, including area code.'); return; }
     if (email && !okEmail(email)) { show('That email address doesn\'t look right. Check it, or leave it blank.'); return; }
     if (!town) { show('Enter your town.'); return; }
     if (!email && picked('r-reach').indexOf('Email') >= 0) { show('Enter your email, or choose another way to reach you.'); return; }
-    if (!msg && (key === 'diag' || key === 'other' || key === 'onsite' || key === 'help' || key === 'part' || !svc)) { show('Describe the problem in a sentence or two.'); return; }
+    if (!msg && (key === 'diag' || key === 'other' || key === 'onsite' || key === 'help' || key === 'part' || !svc)) { show('Tell us a little about what you need.'); return; }
     if (document.getElementById('r-bot').value || form.dataset.sending) return; form.dataset.sending = '1';
     btn.disabled = true; btn.textContent = 'Sending…';
     try {
@@ -358,6 +359,7 @@ var PPC_FAIL = 'That didn\'t send. Check your internet and try again, or email p
     var show = function (m) { err.textContent = m; err.style.display = 'block'; };
     err.style.display = 'none';
     var first = val('a-first'), last = val('a-last'), email = val('a-email'), msg = val('a-msg'), topic = label('a-topic'), tk = val('a-topic');
+    if (!tk) { show('Choose what your question is about.'); return; }
     if (!first || !last) { show('Enter your first and last name.'); return; }
     if (!okEmail(email)) { show('Enter your email so we can reply.'); return; }
     if (!msg) { show('Enter your question.'); return; }
@@ -391,7 +393,7 @@ function statsHTML(rows, empty) {
   var pads = form.querySelectorAll('.qpads li');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var A = { uses: [], apps: '', gear: '', budget: '', win: [], store: [], storeother: '', xfer: [], size: [], usbc: [], style: '', more: '', reach: [], first: '', last: '', name: '', bizname: '', town: '', phone: '', email: '' };
-  var USES = [['Gaming','game','Fortnite, Warzone, modded Minecraft, and more'],['Streaming','stream','Go live without your game stuttering'],['Photo or video editing','video','Smooth timelines, fast exports'],['Music and audio','music','Big sessions, no crackles or dropouts'],['3D, CAD, or engineering','cube','Renders that don\'t take all night'],['AI on your own PC','ai','Your own chatbots and image tools, at home'],['Office or school','school','Quick, quiet, and fine with 40 open tabs'],['Something else','other','Tell us what you\'re up to']];
+  var USES = [['Gaming','game','From casual to competitive'],['Streaming','stream','Smooth, steady live video'],['Photo or video editing','video','Smooth editing, fast exports'],['Music and audio','music','Recording, mixing, and more'],['3D, CAD, or engineering','cube','Faster modeling and rendering'],['AI on your own PC','ai','Private AI tools at home'],['Office or school','school','Quick, quiet, and reliable'],['Something else','other','Tell us what you need']];
   var WIN = [['I\'ll bring my own', 0, 'We install Windows 11 and you enter your own key'], ['Windows 11 Home', 140, 'Adds $140. We supply the license and activate it'], ['Windows 11 Pro', 175, 'Adds $175. Includes Remote Desktop and BitLocker']];
   var PICKS = [
     ['store', 'Storage', ['500 GB', '1 TB', '2 TB', 'Something else']],
@@ -458,8 +460,8 @@ function statsHTML(rows, empty) {
           var sel = isSel('uses', u[0]);
           return '<label class="qcard ucard' + (sel ? ' sel' : '') + '"><input type="checkbox" name="uses" value="' + esc(u[0]) + '"' + (sel ? ' checked' : '') + ' /><span class="uc-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + (UICON[u[1]] || '') + '</svg></span><span class="qc-t">' + esc(u[0]) + '</span><span class="qc-h">' + esc(u[2]) + '</span></label>';
         }).join('') + '</div>' +
-        '<div class="field qcon" style="margin-top:22px"><label for="q-apps">Programs and games you&#x27;ll use</label><div class="qcon-box"><span class="qcon-p" aria-hidden="true">&rsaquo;</span><textarea id="q-apps" rows="2" placeholder="Cubase, Photoshop, Fortnite, Microsoft Teams...">' + esc(A.apps) + '</textarea></div></div>' +
-        '<div class="field qcon"><label for="q-gear">What will you plug into it? <small>(optional)</small></label><div class="qcon-box"><span class="qcon-p" aria-hidden="true">&rsaquo;</span><input id="q-gear" value="' + esc(A.gear) + '" placeholder="Two monitors, an audio interface, a VR headset..." /></div></div></div>';
+        '<div class="field qcon" style="margin-top:22px"><label for="q-apps">Programs and games you&#x27;ll use</label><div class="qcon-box"><span class="qcon-p" aria-hidden="true">&rsaquo;</span><textarea id="q-apps" rows="2" placeholder="List anything you use or want to use">' + esc(A.apps) + '</textarea></div></div>' +
+        '<div class="field qcon"><label for="q-gear">What will you plug into it? <small>(optional)</small></label><div class="qcon-box"><span class="qcon-p" aria-hidden="true">&rsaquo;</span><input id="q-gear" value="' + esc(A.gear) + '" placeholder="Monitors, headset..." /></div></div></div>';
     },
     function () {
       return '<h2 class="qh">Budget and setup</h2>' +
@@ -469,8 +471,8 @@ function statsHTML(rows, empty) {
         '<h3 class="qsub" id="qh-win">Windows 11</h3><p class="qp">Bring your own key, or we supply a genuine license and activate it for you.</p><div class="qcards win" role="group" aria-labelledby="qh-win">' + WIN.map(function (x) { return card('win', x[0], x[0], x[2]); }).join('') + '</div>' +
         '<h3 class="qsub">A few quick choices <small>(skip any you\'re not sure about)</small></h3><div class="qrows">' +
         PICKS.map(function (p) { return '<div class="qrow"><span class="qrow-l">' + p[1] + '</span>' + chips(p[0], p[2], p[1]) + '</div>' +
-          (p[0] === 'store' ? '<div class="field qother"' + (isSel('store', 'Something else') ? '' : ' hidden') + '><label for="q-storeother">How much storage?</label><input id="q-storeother" value="' + esc(A.storeother) + '" placeholder="For example: 4 TB, or 1 TB fast plus 4 TB for files" /></div>' : ''); }).join('') + '</div>' +
-        '<div class="field" style="margin-top:18px"><label for="q-style">Look and lighting <small>(optional)</small></label><input id="q-style" value="' + esc(A.style) + '" placeholder="For example: All black with no RGB, or RGB in a blue and white theme" /></div>';
+          (p[0] === 'store' ? '<div class="field qother"' + (isSel('store', 'Something else') ? '' : ' hidden') + '><label for="q-storeother">How much storage?</label><input id="q-storeother" value="' + esc(A.storeother) + '" placeholder="For example: 4 TB" /></div>' : ''); }).join('') + '</div>' +
+        '<div class="field" style="margin-top:18px"><label for="q-style">Look and lighting <small>(optional)</small></label><input id="q-style" value="' + esc(A.style) + '" placeholder="For example: All black, no RGB" /></div>';
     },
     function () {
       return '<h2 class="qh">Where should we send your build sheet?</h2>' +

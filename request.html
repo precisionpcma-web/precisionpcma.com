@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Request PC Service | Precision PC</title>
 <meta name="description" content="Request PC repair, a thermal service, a tune-up, or setup help in Franklin County, MA, or ask a free question. We reply within 1–3 business days." />
 <link rel="canonical" href="https://precisionpcma.com/request.html" />
@@ -32,7 +32,7 @@
 <header>
   <div class="wrap nav">
     <a href="index.html" class="brand" aria-label="Precision PC home"><img src="logo.png" alt="" width="40" height="40" /><span class="wordmark">Precision <span>PC</span></span></a>
-    <ul><li class="has-menu"><a href="services.html">Services<svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="svc-menu"><div class="svc-in"><a href="services.html#broken"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><span><b>Troubleshooting</b><small>Crashes, freezes, and startup problems</small></span></a><a href="services.html#repairs"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-repair"/></svg><span><b>Repairs</b><small>Viruses, overheating, batteries, and Windows</small></span></a><a href="services.html#faster"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-tune"/></svg><span><b>PC Performance &amp; Upgrades</b><small>SSD upgrades and tune-ups</small></span></a><a href="services.html#help"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-wifi"/></svg><span><b>PC Setup &amp; Technical Support</b><small>New PCs, home internet, and printers</small></span></a></div></div></li><li><a href="builds.html">Custom PCs</a></li><li><a href="index.html#about">About</a></li><li><a href="faq.html">FAQ</a></li></ul>
+    <ul><li class="has-menu"><a href="services.html">Services<svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="svc-menu"><div class="svc-in"><a href="services.html#broken"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><span><b>Troubleshooting</b><small>Find out what's wrong</small></span></a><a href="services.html#repairs"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-repair"/></svg><span><b>Repairs</b><small>Hardware, software, and Windows</small></span></a><a href="services.html#faster"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-tune"/></svg><span><b>PC Performance &amp; Upgrades</b><small>Upgrades and tune-ups</small></span></a><a href="services.html#help"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-wifi"/></svg><span><b>PC Setup &amp; Technical Support</b><small>New PCs and everyday help</small></span></a></div></div></li><li><a href="builds.html">Custom PCs</a></li><li><a href="index.html#about">About</a></li><li><a href="faq.html">FAQ</a></li></ul>
     <a href="request.html" class="btn btn-primary">Request service</a>
   </div>
 </header>
@@ -68,24 +68,24 @@
 <section class="section" id="request">
   <div class="wrap" data-tabs>
     <div class="req-tabs" role="tablist" aria-label="What do you need?">
-      <button type="button" role="tab" class="rt" id="tab-repair" aria-controls="repair"><span class="ico-tile"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-repair"/></svg></span><b>Fix or tune a PC</b><span>Repairs, cooling, tune-ups, and setup</span></button>
+      <button type="button" role="tab" class="rt" id="tab-repair" aria-controls="repair"><span class="ico-tile"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-repair"/></svg></span><b>Repairs and service</b><span>Fixes, upgrades, setup, and help</span></button>
       <button type="button" role="tab" class="rt" id="tab-question" aria-controls="question"><span class="ico-tile"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg></span><b>Just a question</b><span>Free advice by email</span></button>
     </div>
 
     <div class="rpanel" id="repair" role="tabpanel" aria-labelledby="tab-repair">
       <div class="req">
         <div class="req-copy">
-          <h2>Fix or tune a PC</h2>
+          <h2>Repairs and service</h2>
           <ol class="req-steps"><li><b>Not sure what's wrong?</b> That's what the $35 visit is for. We come to you, find the problem, and fix it on the spot if we can. The $35 covers the trip and our time, so it's the same even if something can't be fixed. If it needs more than 30 minutes, we tell you the total first and you decide.</li><li><b>Know what you need?</b> For a listed job, like a tune-up, the price includes the service call, pickup, and return. If a listed job doesn't work out, it's just the $35 visit, plus an advanced diagnosis if you approved one and it found something useful. Wi-Fi, printer setup, and other repairs start with a service call. <a class="link" href="services.html">See prices</a></li></ol>
           <p class="hint">Outside Franklin County? Send it anyway. We'll agree on a travel price before we come.</p>
         </div>
         <div>
           <form class="card pinned" id="request-form" novalidate>
-            <div class="field"><label for="r-service">What do you need?</label><select id="r-service"><optgroup label="Troubleshooting"><option value="diag">Something's wrong, not sure what</option></optgroup><optgroup label="Repairs"><option value="virus">Virus and Malware Cleanup</option><option value="windows">Windows Fresh Install</option><option value="cpu-thermal">Desktop CPU Thermal Service (overheating)</option><option value="laptop-thermal">Laptop Thermal Service (overheating)</option><option value="part">Laptop battery or other part</option><option value="other">Other repair</option></optgroup><optgroup label="PC performance &amp; upgrades"><option value="ssd">SSD Upgrade (a faster drive)</option><option value="tune-basic">Basic Tune-Up</option><option value="tune-adv">Advanced Tune-Up (desktops only)</option></optgroup><optgroup label="PC setup &amp; technical support"><option value="newpc">New PC Setup and File Transfer</option><option value="onsite">Home Internet, Wi-Fi and Printer Help</option><option value="help">Everyday computer help</option></optgroup></select></div>
+            <div class="field"><label for="r-service">What do you need?</label><select id="r-service"><option value="" selected disabled>Choose one</option><optgroup label="Troubleshooting"><option value="diag">Something's wrong, not sure what</option></optgroup><optgroup label="Repairs"><option value="virus">Virus and Malware Cleanup</option><option value="windows">Windows Fresh Install</option><option value="cpu-thermal">Desktop CPU Thermal Service (overheating)</option><option value="laptop-thermal">Laptop Thermal Service (overheating)</option><option value="part">Laptop battery or other part</option><option value="other">Other repair</option></optgroup><optgroup label="PC performance &amp; upgrades"><option value="ssd">SSD Upgrade (a faster drive)</option><option value="tune-basic">Basic Tune-Up</option><option value="tune-adv">Advanced Tune-Up (desktops only)</option></optgroup><optgroup label="PC setup &amp; technical support"><option value="newpc">New PC Setup and File Transfer</option><option value="onsite">Home Internet, Wi-Fi and Printer Help</option><option value="help">Everyday computer help</option></optgroup></select></div>
             <div class="row"><div class="field"><label for="r-first">First name</label><input id="r-first" autocomplete="given-name" /></div><div class="field"><label for="r-last">Last name</label><input id="r-last" autocomplete="family-name" /></div></div>
             <div class="row"><div class="field"><label for="r-phone">Phone</label><input id="r-phone" type="tel" autocomplete="tel" /></div><div class="field"><label for="r-email">Email <small>(optional)</small></label><input id="r-email" type="email" autocomplete="email" placeholder="you@example.com" /></div></div>
             <div class="row"><div class="field"><label for="r-town">Town</label><input id="r-town" autocomplete="address-level2" placeholder="For example: Greenfield" /></div><div class="field"><label for="r-device">Computer <small>(optional)</small></label><input id="r-device" placeholder="For example: HP laptop" /></div></div>
-            <div class="field"><label for="r-msg" id="r-msg-l">What's going on?</label><textarea id="r-msg" placeholder="For example: My laptop gets really hot and shuts off during games."></textarea></div>
+            <div class="field"><label for="r-msg" id="r-msg-l">What's going on?</label><textarea id="r-msg" placeholder="Tell us what's happening or what you need."></textarea></div>
             <div class="field"><span class="flabel" id="r-times-l">Best times for a visit <small>(optional)</small></span><div class="qchips" role="group" aria-labelledby="r-times-l"><label><input type="checkbox" name="r-times" value="Weekday mornings" /><span>Weekday mornings</span></label><label><input type="checkbox" name="r-times" value="Weekday afternoons" /><span>Weekday afternoons</span></label><label><input type="checkbox" name="r-times" value="Weekday evenings" /><span>Weekday evenings</span></label><label><input type="checkbox" name="r-times" value="Weekends" /><span>Weekends</span></label></div></div>
             <div class="field"><span class="flabel" id="r-reach-l">Best way to reach you <small>(optional)</small></span><div class="qchips" role="group" aria-labelledby="r-reach-l"><label><input type="checkbox" name="r-reach" value="Text" /><span>Text</span></label><label><input type="checkbox" name="r-reach" value="Phone call" /><span>Phone call</span></label><label><input type="checkbox" name="r-reach" value="Email" /><span>Email</span></label></div></div>
             <input type="text" id="r-bot" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
@@ -102,15 +102,15 @@
       <div class="req">
         <div class="req-copy">
           <h2>Just a question</h2>
-          <p>Ask us which PC to buy, whether yours is worth fixing, or anything else. Quick questions are free.</p>
+          <p>Ask us anything. Quick questions are free.</p>
           <p class="hint">We answer by email within 1–3 business days.</p>
         </div>
         <div>
           <form class="card pinned" id="ask-form" novalidate>
-            <div class="field"><label for="a-topic">What's it about?</label><select id="a-topic"><option value="buying">Which PC or laptop should I buy?</option><option value="parts">Check my parts list</option><option value="worth">Is it worth fixing?</option><option value="other">Something else</option></select></div>
+            <div class="field"><label for="a-topic">What's it about?</label><select id="a-topic"><option value="" selected disabled>Choose one</option><option value="other">General question</option><option value="buying">Choosing a computer</option><option value="worth">Repairs and upgrades</option><option value="parts">Custom PCs and parts</option><option value="pay">Prices and payment</option></select></div>
             <div class="row"><div class="field"><label for="a-first">First name</label><input id="a-first" autocomplete="given-name" /></div><div class="field"><label for="a-last">Last name</label><input id="a-last" autocomplete="family-name" /></div></div>
             <div class="row"><div class="field"><label for="a-email">Email</label><input id="a-email" type="email" autocomplete="email" placeholder="you@example.com" /></div><div class="field"><label for="a-town">Town <small>(optional)</small></label><input id="a-town" autocomplete="address-level2" placeholder="For example: Greenfield" /></div></div>
-            <div class="field"><label for="a-msg">Your question</label><textarea id="a-msg" placeholder="For example: Is this used gaming PC a good deal for $600? (Paste the link.)"></textarea></div>
+            <div class="field"><label for="a-msg">Your question</label><textarea id="a-msg" placeholder="How can we help?"></textarea></div>
             <input type="text" id="a-bot" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
             <button class="btn btn-primary" id="a-btn" type="submit">Send question</button>
             <p class="error" id="a-err" role="alert"></p>
